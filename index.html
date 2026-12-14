@@ -11,6 +11,7 @@
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
+<!-- Google AdSense: al solicitar aprobación, pega aquí tu <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> o configura ADSENSE_CONFIG al final del archivo -->
 <style>
 :root{
   --bg:#f6f7f4;--card:#fff;--tx:#1c2321;--mu:#5f6b66;--ac:#0b6b4f;--ac-soft:#e6f2ed;--on:#fff;
@@ -143,6 +144,21 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-off
 .hist-bar span{font-size:10px;color:var(--mu);font-variant-numeric:tabular-nums}
 .backup-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .backup-row .sec{flex:1;min-width:160px;margin:0;padding:10px 12px;font-size:14px}
+
+/* AdSense, guía informativa y pie de página */
+.ad-wrap{margin:14px 0;min-height:90px;display:flex;align-items:center;justify-content:center;border-radius:12px;overflow:hidden}
+.ad-wrap:empty{display:none;min-height:0;margin:0}
+.guide-card details{border-top:1px solid var(--bd);padding:9px 0}
+.guide-card details:first-of-type{margin-top:8px}
+.guide-card summary{cursor:pointer;font-weight:600;font-size:14px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.guide-card summary::-webkit-details-marker{display:none}
+.guide-card summary::after{content:'+';color:var(--ac);font-weight:700;font-size:16px}
+.guide-card details[open] summary::after{content:'−'}
+.guide-card details p{margin:6px 0 2px;font-size:13px;color:var(--mu);line-height:1.5}
+.site-footer{margin-top:22px;padding-top:14px;border-top:1px solid var(--bd);font-size:12px;color:var(--mu);line-height:1.55}
+.site-footer a{color:var(--ac);text-decoration:none;font-weight:500}
+.site-footer a:hover{text-decoration:underline}
+.footer-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
 </style>
 </head>
 <body>
@@ -2088,7 +2104,31 @@ function draw(scroll=true){
         }).join('')}
       </div>
       <button class="sec" onclick="start('practice')">Práctica mezclada (${prefs.practiceSize===0?D.length:prefs.practiceSize} preguntas), con corrección inmediata</button>
-      <p class="mu xs" style="margin-top:22px">Material de estudio redactado a partir del Libro para la Conducción en Chile (CONASET); no corresponde a las preguntas reservadas oficiales. Descárgalo gratis en mejoresconductores.conaset.cl.</p>`;
+      ${adSlotHtml('home')}
+      <section class="card guide-card" aria-label="Guía del examen teórico Clase B en Chile">
+        <b>Guía rápida: Examen teórico Clase B (Chile)</b>
+        <p class="mu sm" style="margin:6px 0 4px">El examen municipal oficial consta de <strong>35 preguntas</strong> seleccionadas al azar y tienes <strong>45 minutos</strong> para responder. Tres preguntas valen doble (2 puntos), sumando un máximo de <strong>38 puntos</strong>; apruebas con al menos <strong>33 puntos</strong>.</p>
+        <details>
+          <summary>¿Qué temas tienen preguntas de doble puntaje?</summary>
+          <p>Las preguntas sobre <strong>alcohol y drogas</strong>, <strong>velocidad y distancia de frenado</strong>, y <strong>uso de elementos de seguridad</strong> (cinturón, sistemas de retención infantil y celular) valen 2 puntos en el examen oficial.</p>
+        </details>
+        <details>
+          <summary>¿Qué requisitos necesito para sacar la licencia Clase B?</summary>
+          <p>En general debes tener 18 años cumplidos (o 17 con autorización notarial y escuela de conductores), cédula de identidad vigente, certificado de estudios (mínimo 8.º básico aprobado) y aprobar el examen teórico, práctico, médico y psicotécnico en tu municipalidad.</p>
+        </details>
+        <details>
+          <summary>¿Mis datos o puntajes se guardan en internet?</summary>
+          <p>No. Si creas un perfil local, todo tu progreso se guarda exclusivamente en tu navegador (<code>localStorage</code>) y puedes respaldarlo como archivo <code>.json</code> desde tu cuenta.</p>
+        </details>
+      </section>
+      <footer class="site-footer">
+        <div>Material de estudio no oficial redactado a partir del <em>Libro para la Conducción en Chile</em> (CONASET); no corresponde a las preguntas reservadas oficiales.</div>
+        <div class="footer-links">
+          <a href="./privacidad.html">Política de privacidad y cookies</a>
+          <a href="https://mejoresconductores.conaset.cl/" target="_blank" rel="noopener noreferrer">Libro oficial CONASET</a>
+        </div>
+      </footer>`;
+    initAds();
     return;
   }
 
@@ -2140,7 +2180,12 @@ function draw(scroll=true){
         }).join('')}`:'<div class="card"><p class="pass" style="margin:0;font-weight:600">¡Sin errores! Excelente manejo de este bloque.</p></div>'}
       <button class="big" onclick="start('${S.mode}',${S.tema?`'${S.tema}'`:'null'})">Intentar de nuevo</button>
       ${u&&S.mode!=='weak'?`<button class="sec" onclick="start('weak')">Entrenar mis puntos débiles</button>`:''}
-      <button class="sec" onclick="home()">Volver al inicio</button>`;
+      <button class="sec" onclick="home()">Volver al inicio</button>
+      ${adSlotHtml('result')}
+      <footer class="site-footer">
+        <div class="footer-links"><a href="./privacidad.html">Política de privacidad y cookies</a></div>
+      </footer>`;
+    initAds();
     return;
   }
 
@@ -2240,6 +2285,38 @@ document.addEventListener('keydown',ev=>{
     toggleFlag();
   }
 });
+
+const ADSENSE_CONFIG={
+  client:'', // Ej: 'ca-pub-1234567890123456'
+  slots:{
+    home:'',   // ID del bloque de anuncio para la pantalla de inicio
+    result:''  // ID del bloque de anuncio para la pantalla de resultados
+  }
+};
+let adSenseScriptLoaded=false;
+function ensureAdSenseScript(){
+  if(adSenseScriptLoaded||!ADSENSE_CONFIG.client||!navigator.onLine) return;
+  if(document.querySelector('script[src*="pagead2.googlesyndication.com"]')){adSenseScriptLoaded=true;return;}
+  adSenseScriptLoaded=true;
+  const s=document.createElement('script');
+  s.async=true;
+  s.crossOrigin='anonymous';
+  s.src=`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(ADSENSE_CONFIG.client)}`;
+  document.head.appendChild(s);
+}
+function adSlotHtml(name){
+  const slot=ADSENSE_CONFIG.slots[name];
+  if(!ADSENSE_CONFIG.client||!slot||!navigator.onLine) return '';
+  return `<div class="ad-wrap" aria-label="Publicidad"><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="${ADSENSE_CONFIG.client}" data-ad-slot="${slot}" data-ad-format="auto" data-full-width-responsive="true"></ins></div>`;
+}
+function initAds(){
+  if(!ADSENSE_CONFIG.client||!navigator.onLine) return;
+  ensureAdSenseScript();
+  document.querySelectorAll('#app ins.adsbygoogle:not([data-ad-init])').forEach(el=>{
+    el.setAttribute('data-ad-init','1');
+    try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(_){}
+  });
+}
 
 draw();
 if ('serviceWorker' in navigator) {

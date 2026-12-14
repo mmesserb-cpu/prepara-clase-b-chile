@@ -1,7 +1,8 @@
-const CACHE_NAME = 'prepara-clase-b-v2';
+const CACHE_NAME = 'prepara-clase-b-v3';
 const ASSETS = [
   './',
   './index.html',
+  './privacidad.html',
   './manifest.webmanifest',
   './icon.svg',
   './icon-192.png',
@@ -27,17 +28,20 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
   const req = event.request;
+  if (new URL(req.url).origin !== self.location.origin) return;
   const isNav = req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html');
 
   if (isNav) {
     event.respondWith(
       fetch(req)
         .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy));
+          if (res && res.status === 200) {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+          }
           return res;
         })
-        .catch(() => caches.match('./index.html'))
+        .catch(() => caches.match(req).then((r) => r || caches.match('./index.html')))
     );
     return;
   }

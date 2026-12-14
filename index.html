@@ -1,16 +1,75 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-CL">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Prepara tu Clase B · Chile</title>
-<meta name="description" content="Simulador gratuito de práctica no oficial para la prueba teórica de conductor Clase B en Chile, basado en el Libro para la Conducción de CONASET.">
+<title>Saca la Licencia · Examen Teórico Licencia de Conducir Clase B Chile</title>
+<meta name="description" content="Practica gratis y aprueba el examen teórico de licencia de conducir Clase B en Chile. Simulador tipo CONASET de 35 preguntas, banco de 1.000 preguntas explicadas y modo sin conexión.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://sacalalicencia.cl/">
 <meta name="theme-color" content="#0b6b4f">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Clase B Chile">
+<meta name="apple-mobile-web-app-title" content="Saca la Licencia">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-192.png">
 <link rel="icon" type="image/png" href="./icon-192.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CL">
+<meta property="og:site_name" content="Saca la Licencia">
+<meta property="og:title" content="Saca la Licencia · Simulador Examen Teórico Clase B Chile">
+<meta property="og:description" content="Simulador gratuito basado en el Libro para la Conducción de CONASET para aprobar la licencia de conducir Clase B en Chile (1.000 preguntas).">
+<meta property="og:url" content="https://sacalalicencia.cl/">
+<meta property="og:image" content="https://sacalalicencia.cl/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Saca la Licencia · Examen Teórico Clase B Chile">
+<meta name="twitter:description" content="Practica gratis con 1.000 preguntas y simulacros CONASET para aprobar tu licencia de conducir Clase B en Chile.">
+<meta name="twitter:image" content="https://sacalalicencia.cl/icon-512.png">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "Saca la Licencia · Prepara tu Clase B",
+      "url": "https://sacalalicencia.cl/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "All",
+      "inLanguage": "es-CL",
+      "isAccessibleForFree": true,
+      "description": "Simulador gratuito para practicar y aprobar el examen teórico de licencia de conducir Clase B en Chile basado en el Libro para la Conducción de CONASET."
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cuántas preguntas tiene el examen teórico de licencia de conducir Clase B en Chile?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El examen municipal oficial consta de 35 preguntas en 45 minutos. Tres preguntas valen doble (2 puntos), sumando 38 puntos máximos, y se aprueba con al menos 33 puntos."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué temas tienen preguntas de doble puntaje para aprobar la Clase B?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Las preguntas sobre alcohol y drogas, velocidad y distancia de frenado, y uso de elementos de seguridad (cinturón, sistemas de retención infantil y celular) valen 2 puntos en el examen oficial."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué requisitos necesito para sacar la licencia de conducir Clase B en Chile?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Debes tener 18 años cumplidos (o 17 con autorización notarial y escuela de conductores), cédula de identidad vigente, certificado de estudios (mínimo 8.º básico aprobado) y aprobar el examen teórico, práctico, médico y psicotécnico en tu municipalidad."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6710495423890962"
      crossorigin="anonymous"></script>
 <style>
@@ -165,7 +224,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-off
 </style>
 </head>
 <body>
-<div id="app"></div>
+<div id="app"><noscript><h1>Saca la Licencia · Examen Teórico Licencia de Conducir Clase B Chile</h1><p>Practica gratis para aprobar tu licencia de conducir Clase B en Chile con 1.000 preguntas basadas en el Libro para la Conducción de CONASET. Activa JavaScript para usar el simulador.</p></noscript></div>
 <script>
 // Formato: [tema, pregunta, [correcta, distractor1, distractor2], explicación, puntos (2 = doble), svgKey]
 const A="Alcohol y fatiga",
@@ -2114,15 +2173,15 @@ function draw(scroll=true){
       </div>
       <button class="sec" onclick="start('practice')">Práctica mezclada (${prefs.practiceSize===0?D.length:prefs.practiceSize} preguntas), con corrección inmediata</button>
       ${adSlotHtml('home')}
-      <section class="card guide-card" aria-label="Guía del examen teórico Clase B en Chile">
-        <b>Guía rápida: Examen teórico Clase B (Chile)</b>
-        <p class="mu sm" style="margin:6px 0 4px">El examen municipal oficial consta de <strong>35 preguntas</strong> seleccionadas al azar y tienes <strong>45 minutos</strong> para responder. Tres preguntas valen doble (2 puntos), sumando un máximo de <strong>38 puntos</strong>; apruebas con al menos <strong>33 puntos</strong>.</p>
+      <section class="card guide-card" aria-label="Guía para aprobar la licencia de conducir Clase B en Chile">
+        <h2 style="margin:0 0 6px">Guía para aprobar la licencia de conducir Clase B en Chile</h2>
+        <p class="mu sm" style="margin:0 0 4px">Para aprobar el <strong>examen teórico municipal de licencia de conducir Clase B</strong> debes responder <strong>35 preguntas</strong> basadas en el <em>Libro para la Conducción</em> de CONASET en <strong>45 minutos</strong>. Tres preguntas valen doble (2 puntos), sumando un máximo de <strong>38 puntos</strong>; apruebas con al menos <strong>33 puntos</strong>.</p>
         <details>
-          <summary>¿Qué temas tienen preguntas de doble puntaje?</summary>
+          <summary>¿Qué temas tienen preguntas de doble puntaje para aprobar la Clase B?</summary>
           <p>Las preguntas sobre <strong>alcohol y drogas</strong>, <strong>velocidad y distancia de frenado</strong>, y <strong>uso de elementos de seguridad</strong> (cinturón, sistemas de retención infantil y celular) valen 2 puntos en el examen oficial.</p>
         </details>
         <details>
-          <summary>¿Qué requisitos necesito para sacar la licencia Clase B?</summary>
+          <summary>¿Qué requisitos necesito para sacar la licencia de conducir Clase B?</summary>
           <p>En general debes tener 18 años cumplidos (o 17 con autorización notarial y escuela de conductores), cédula de identidad vigente, certificado de estudios (mínimo 8.º básico aprobado) y aprobar el examen teórico, práctico, médico y psicotécnico en tu municipalidad.</p>
         </details>
         <details>

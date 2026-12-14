@@ -19,11 +19,13 @@
 <meta property="og:title" content="Saca la Licencia · Simulador Examen Teórico Clase B Chile">
 <meta property="og:description" content="Simulador gratuito basado en el Libro para la Conducción de CONASET para aprobar la licencia de conducir Clase B en Chile (1.000 preguntas).">
 <meta property="og:url" content="https://sacalalicencia.cl/">
-<meta property="og:image" content="https://sacalalicencia.cl/icon-512.png">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://sacalalicencia.cl/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Saca la Licencia · Examen Teórico Clase B Chile">
 <meta name="twitter:description" content="Practica gratis con 1.000 preguntas y simulacros CONASET para aprobar tu licencia de conducir Clase B en Chile.">
-<meta name="twitter:image" content="https://sacalalicencia.cl/icon-512.png">
+<meta name="twitter:image" content="https://sacalalicencia.cl/og-image.png">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -226,7 +228,27 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-off
 </style>
 </head>
 <body>
-<div id="app"><noscript><h1>Saca la Licencia · Examen Teórico Licencia de Conducir Clase B Chile</h1><p>Practica gratis para aprobar tu licencia de conducir Clase B en Chile con 1.000 preguntas basadas en el Libro para la Conducción de CONASET. Activa JavaScript para usar el simulador.</p></noscript></div>
+<div id="app">
+  <main>
+    <h1>Saca la Licencia · Examen Teórico Licencia de Conducir Clase B Chile</h1>
+    <div class="free-banner"><span class="free-pill">100% GRATIS</span><span>Sin suscripciones ni pagos ocultos · Acceso total</span></div>
+    <p>Practica gratis para aprobar el examen teórico municipal de licencia de conducir Clase B en Chile con 1.000 preguntas basadas en el <em>Libro para la Conducción en Chile</em> de CONASET.</p>
+    <section class="card guide-card">
+      <h2>Preguntas frecuentes sobre el examen Clase B</h2>
+      <p><strong>¿Cuántas preguntas tiene el examen?</strong> 35 preguntas en 45 minutos (3 de doble puntaje, 38 puntos máximos). Se aprueba con 33 puntos.</p>
+      <p><strong>¿Qué temas valen doble?</strong> Alcohol y drogas, velocidad y distancia de frenado, y elementos de seguridad/celular.</p>
+      <p><strong>¿Es 100% gratis?</strong> Sí, acceso completo sin suscripciones ni pagos ocultos.</p>
+    </section>
+    <footer class="site-footer">
+      <div>Material de estudio no oficial redactado a partir del <em>Libro para la Conducción en Chile</em> (CONASET); no corresponde a las preguntas reservadas oficiales.</div>
+      <div class="footer-links">
+        <a href="./consejos-aprobar-clase-b.html">Consejos para aprobar la Clase B</a>
+        <a href="./requisitos-licencia-clase-b.html">Requisitos licencia Clase B</a>
+        <a href="./privacidad.html">Política de privacidad y cookies</a>
+      </div>
+    </footer>
+  </main>
+</div>
 <script>
 // Formato: [tema, pregunta, [correcta, distractor1, distractor2], explicación, puntos (2 = doble), svgKey]
 const A="Alcohol y fatiga",
@@ -327,7 +349,7 @@ const D=[
 [A,"Un microsueño es…",["Un período de pocos segundos en que te duermes sin darte cuenta","Una pausa breve planificada al costado de la calzada","Un episodio de somnolencia prolongada que solo ocurre al amanecer"],"Pasa desapercibido, incluso al despertar, y causa muchos siniestros."],
 [A,"El cansancio al conducir aumenta…",["El tiempo de reacción","La visión periférica","La capacidad de decidir rápido"],"Con sueño reaccionas más lento, te distraes más y decides peor."],
 [A,"¿El sueño al volante aparece solo de noche?",["No, también puede aparecer de día","Sí, aparece solo al conducir de noche","Solo ocurre de madrugada en autopistas"],"Puede aparecer en cualquier momento del día."],
-[A,"Con una alcoholemia entre 0,5 y 0,8 g/L, el riesgo de siniestro es…",["Cinco veces mayor","El doble","Igual"],"Entre 0,3 y 0,5 g/L ya es el doble."],
+[A,"Con una alcoholemia entre 0,5 y 0,8 g/L, el riesgo de siniestro es…",["Cinco veces mayor","Dos veces mayor","Igual que sobrio"],"Entre 0,3 y 0,5 g/L ya es el doble."],
 [A,"La Ley Emilia sanciona con cárcel efectiva de al menos…",["Un año","Un mes","Seis meses"],"Aplica a quien en estado de ebriedad cause lesiones gravísimas o muerte, o en reincidencia."],
 [A,"Con pequeñas cantidades de alcohol, la persona tiende a…",["Sobreestimar su capacidad","Subestimar sus riesgos","Dormirse"],"Se fortalece la falsa autoconfianza y se asumen más riesgos."],
 [A,"Según estadísticas del Libro para la Conducción, la falla humana está presente en…",["Más del 90% de los siniestros de tránsito","Alrededor del 20% de los siniestros","Menos del 50% de los siniestros en vías urbanas"],"Involucra mayormente a jóvenes entre 18 y 29 años."],
@@ -707,7 +729,7 @@ const D=[
 [U,"¿Qué actitud debes tomar frente a peatones que caminan mirando su celular o usando audífonos?",["Reducir la velocidad y anticipar que pueden bajar a la calzada sin mirar ni escuchar","Tocar la bocina con fuerza al acercarte para que reaccionen y se detengan en la vereda","Mantener tu velocidad asumiendo que te percibieron por el reflejo de las luces del vehículo"],"Están aislados de las señales visuales y auditivas del tránsito."],
 [U,"¿Qué debes revisar antes de retroceder si hay niños jugando cerca de una entrada de casa o estacionamiento?",["Bajar o mirar el entorno y puntos ciegos, pues por su estatura no se ven desde el asiento","Observar únicamente por el espejo retrovisor interior mientras inicias lentamente la marcha atrás","Confiar en que los menores se apartarán hacia la acera apenas escuchen el sonido del motor"],"Es una medida clave para evitar atropellos domésticos y en estacionamientos."],
 [U,"¿Está permitido circular con un vehículo motorizado por una ciclovía aunque esté vacía?",["No: está prohibido circular, detenerse o estacionar en ciclovías","Sí, de forma excepcional para adelantar un taco en hora punta","Sí, durante la noche si no se observa ningún ciclista circulando"],"Las ciclovías son de uso exclusivo de ciclos."],
-[C,"¿Cuál es la distancia mínima aproximada a la que deben alumbrar las luces altas en condiciones de baja iluminación?",["Al menos 150 metros","30 metros","50 metros"],"Recuerda bajarlas a luces bajas al cruzarte con otro vehículo o seguir a uno de cerca."],
+[C,"¿Cuál es la distancia mínima aproximada a la que deben alumbrar las luces altas en condiciones de baja iluminación?",["Al menos 150 metros","Al menos 30 metros","Al menos 50 metros"],"Recuerda bajarlas a luces bajas al cruzarte con otro vehículo o seguir a uno de cerca."],
 [C,"¿Qué precauciones debes seguir al circular por un túnel, especialmente si hay congestión en su interior?",["Mantener luces bajas y mayor distancia; si paras largo rato, poner luces de peligro y apagar el motor","Encender las luces altas en todo el recorrido del túnel y acelerar para salir cuanto antes del interior","Tocar la bocina para apresurar la circulación y mantener el motor acelerado para activar la ventilación"],"Nunca uses la bocina dentro de un túnel ni a su entrada o salida."],
 [C,"Según el artículo 73 de la Ley de Tránsito, ¿puedes circular de noche usando solo las luces de posición o estacionamiento?",["No: está prohibido usarlas como iluminación mientras el vehículo está en movimiento","Sí, siempre que transites por avenidas urbanas que cuenten con buen alumbrado público","Sí, cuando circules a menos de 30 km/h en zonas residenciales con escaso flujo vehicular"],"Sirven solo para señalar un vehículo estacionado en vías sin alumbrado."],
 [C,"¿Qué luces exteriores debes comprobar con el vehículo detenido antes de emprender un viaje?",["Bajas, altas, traseras, freno, retroceso, señalizadores, neblineras y luz de patente","Únicamente los focos delanteros de luz alta, ya que son los de mayor alcance en carretera","Solo los señalizadores de viraje delanteros y las luces intermitentes de emergencia"],"Verifica también que los focos no estén cubiertos de barro o suciedad."],

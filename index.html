@@ -221,6 +221,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-off
 .footer-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
 .brand{display:flex;align-items:center;gap:12px}
 .brand-logo{width:46px;height:46px;border-radius:12px;flex:0 0 auto;display:block}
+.free-banner{display:flex;align-items:center;gap:8px;background:var(--ac-soft);border:1px solid var(--ac);color:var(--ac);border-radius:12px;padding:9px 13px;font-size:13px;font-weight:600;margin:10px 0 4px}
 </style>
 </head>
 <body>
@@ -1938,6 +1939,7 @@ function renderAuth(){
       </div>
       <button class="icon-btn" onclick="toggleTheme()" aria-label="Cambiar tema">${themeLabel()}</button>
     </div>
+    <div class="free-banner">✓ 100% gratis · Sin suscripciones ni pagos ocultos · Acceso completo</div>
 
     ${pinUser?`
       <form class="card" style="border-color:var(--ac)" onsubmit="event.preventDefault();submitQuickPin()">
@@ -2073,6 +2075,7 @@ function draw(scroll=true){
           <button class="icon-btn" onclick="toggleTheme()" aria-label="Cambiar tema">${themeLabel()}</button>
         </div>
       </div>
+      <div class="free-banner">✓ 100% gratis · Sin suscripciones ni pagos ocultos · Acceso completo</div>
 
       ${u?`
         <div class="card">

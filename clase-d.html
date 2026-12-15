@@ -66,108 +66,7 @@
 </script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6710495423890962"
      crossorigin="anonymous"></script>
-<style>
-:root{
-  --bg:#f6f7f4;--card:#fff;--tx:#1c2321;--mu:#5f6b66;--ac:#0b6b4f;--ac-soft:#e6f2ed;--on:#fff;
-  --ok:#1b7f43;--okb:#e3f4ea;--bad:#b3261e;--badb:#fbe7e5;--warn:#a65d00;--warnb:#fff4df;--bd:#dfe3df;
-  color-scheme:light;box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#121715;--card:#1c2421;--tx:#e8eeeb;--mu:#9aa8a2;--ac:#4cc79b;--ac-soft:#173329;--on:#07241a;
-    --ok:#6fd49a;--okb:#16301f;--bad:#ff8a80;--badb:#3a1c1a;--warn:#f5b942;--warnb:#362912;--bd:#2d3835;color-scheme:dark
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#121715;--card:#1c2421;--tx:#e8eeeb;--mu:#9aa8a2;--ac:#4cc79b;--ac-soft:#173329;--on:#07241a;
-  --ok:#6fd49a;--okb:#16301f;--bad:#ff8a80;--badb:#3a1c1a;--warn:#f5b942;--warnb:#362912;--bd:#2d3835;color-scheme:dark
-}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-#app{max-width:680px;margin:0 auto;padding:16px 16px 48px}
-h1{font-size:24px;line-height:1.2;margin:4px 0 2px}
-h2{font-size:17px;margin:20px 0 10px}
-.mu{color:var(--mu)}.sm{font-size:13px}.xs{font-size:12px}
-.hdr{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:4px}
-.brand{display:flex;align-items:center;gap:12px}
-.brand-logo{width:46px;height:46px;border-radius:12px;flex:0 0 auto;display:block}
-.free-banner{display:flex;align-items:center;flex-wrap:wrap;gap:8px;background:var(--ac);color:var(--on);border-radius:14px;padding:11px 14px;font-size:14px;font-weight:600;margin:12px 0 6px;box-shadow:0 2px 10px rgba(11,107,79,.16)}
-.free-pill{background:var(--on);color:var(--ac);font-weight:800;font-size:12px;letter-spacing:.04em;padding:3px 9px;border-radius:999px;text-transform:uppercase;white-space:nowrap}
-.lic-nav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
-.lic-tab{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:13px;font-weight:600;text-decoration:none}
-.lic-tab:hover{border-color:var(--ac)}
-.lic-tab.on{background:var(--ac-soft);border-color:var(--ac);color:var(--ac)}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px 16px;margin:12px 0}
-button{font:inherit;color:inherit;cursor:pointer;transition:background .15s,border-color .15s,opacity .15s}
-button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-.icon-btn{background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:6px 12px;font-size:13px;white-space:nowrap}
-.big,.sec,.opt,.nx,.prev-btn{display:block;width:100%;border-radius:12px;padding:13px 16px;text-align:left;border:1px solid var(--bd);background:var(--card)}
-.big,.nx{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:600;text-align:center;margin:10px 0}
-.nx:disabled{opacity:.42;cursor:default}
-.sec{margin-top:8px;text-align:center;font-weight:500}
-.sec:hover,.chip:hover,.opt:hover:not(:disabled),.icon-btn:hover,.prev-btn:hover,.qnum:hover{border-color:var(--ac)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid var(--bd);background:var(--card);border-radius:999px;padding:8px 13px;font-size:14px;display:inline-flex;align-items:center;gap:6px}
-.chip .cnt{font-size:12px;color:var(--mu)}
-.opt{margin:9px 0;display:flex;align-items:flex-start;gap:10px;line-height:1.4}
-.opt .k{flex:0 0 auto;width:23px;height:23px;border-radius:6px;border:1px solid var(--bd);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--mu);margin-top:1px}
-.opt.sel{border-color:var(--ac);background:var(--ac-soft);box-shadow:inset 0 0 0 1px var(--ac)}
-.opt.sel .k{border-color:var(--ac);color:var(--ac)}
-.opt.ok{background:var(--okb);border-color:var(--ok)}
-.opt.ok .k{border-color:var(--ok);color:var(--ok)}
-.opt.bad{background:var(--badb);border-color:var(--bad)}
-.opt.bad .k{border-color:var(--bad);color:var(--bad)}
-.top{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mu);gap:8px}
-.bar{height:6px;background:var(--bd);border-radius:6px;margin:8px 0 12px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--ac);transition:width .2s ease}
-.tag{display:inline-block;font-size:12px;border:1px solid var(--bd);border-radius:6px;padding:2px 8px;margin-right:6px;margin-bottom:4px}
-.flg-tag{border-color:var(--warn);color:var(--warn);background:var(--warnb);font-weight:600}
-.svg-box{display:flex;flex-direction:column;justify-content:center;align-items:center;margin:10px 0 6px;padding:10px;border-radius:12px;background:var(--bg);border:1px solid var(--bd)}
-.svg-box svg{max-width:200px;max-height:130px;width:auto;height:auto;display:block}
-.q{font-size:19px;font-weight:600;margin:10px 0 12px;line-height:1.35}
-.fb{border-radius:12px;padding:12px 14px;margin:12px 0;background:var(--card);border:1px solid var(--bd)}
-.fb.ok{border-color:var(--ok);background:var(--okb)}
-.fb.bad{border-color:var(--bad);background:var(--badb)}
-.nav-row{display:flex;gap:8px;margin:12px 0}
-.nav-row .prev-btn{flex:1;text-align:center}
-.nav-row .nx{flex:2;margin:0}
-.flag-btn{flex:0 0 auto;border-radius:12px;padding:12px 13px;border:1px solid var(--bd);background:var(--card);font-size:14px;white-space:nowrap}
-.flag-btn.on{border-color:var(--warn);background:var(--warnb);color:var(--warn);font-weight:600}
-.res{font-size:22px;font-weight:700}.pass{color:var(--ok)}.fail{color:var(--bad)}
-.link{background:none;border:0;color:var(--ac);padding:0;font-size:14px;text-decoration:underline}
-.clk-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;border:1px solid var(--bd);background:var(--card);font-variant-numeric:tabular-nums}
-.clk-pill.warn{border-color:var(--warn);background:var(--warnb);color:var(--warn);font-weight:700}
-.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-.stat-box{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:10px 8px;text-align:center}
-.stat-val{font-size:18px;font-weight:700;color:var(--ac);font-variant-numeric:tabular-nums}
-.stat-lbl{font-size:11px;color:var(--mu)}
-.qmap{display:grid;grid-template-columns:repeat(auto-fill,minmax(32px,1fr));gap:6px;margin-top:8px}
-.qnum{position:relative;height:32px;border-radius:8px;border:1px solid var(--bd);background:var(--card);font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center}
-.qnum.ans{background:var(--ac-soft);border-color:var(--ac);color:var(--ac)}
-.qnum.cur{background:var(--ac);border-color:var(--ac);color:var(--on)}
-.qnum.flg::after{content:'';position:absolute;top:2px;right:2px;width:6px;height:6px;border-radius:50%;background:var(--warn)}
-.ctrl-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
-.seg{display:inline-flex;background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:2px;gap:2px}
-.seg button{border:0;background:transparent;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;color:var(--mu)}
-.seg button.on{background:var(--ac);color:var(--on)}
-.topic-row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--bd);font-size:14px}
-.topic-row:last-child{border-bottom:0}
-.exam-grid{display:grid;grid-template-columns:1fr;gap:8px;margin-top:8px}
-.ad-wrap{margin:14px 0;min-height:90px;display:flex;align-items:center;justify-content:center;border-radius:12px;overflow:hidden}
-.ad-wrap:empty{display:none;min-height:0;margin:0}
-.guide-card details{border-top:1px solid var(--bd);padding:9px 0}
-.guide-card details:first-of-type{margin-top:8px}
-.guide-card summary{cursor:pointer;font-weight:600;font-size:14px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.guide-card summary::-webkit-details-marker{display:none}
-.guide-card summary::after{content:'+';color:var(--ac);font-weight:700;font-size:16px}
-.guide-card details[open] summary::after{content:'−'}
-.guide-card details p{margin:6px 0 2px;font-size:13px;color:var(--mu);line-height:1.5}
-.site-footer{margin-top:22px;padding-top:14px;border-top:1px solid var(--bd);font-size:12px;color:var(--mu);line-height:1.55}
-.site-footer a{color:var(--ac);text-decoration:none;font-weight:500}
-.site-footer a:hover{text-decoration:underline}
-.footer-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
-</style>
+<link rel="stylesheet" href="./styles.css">
 </head>
 <body>
 <div id="app">
@@ -186,6 +85,7 @@ button:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
     </footer>
   </main>
 </div>
+<script src="./shared.js"></script>
 <script>
 const CV="Conducta vial y prioridades",
       NL="Normativa legal y documentos",
@@ -318,32 +218,6 @@ const D=[["Conducta vial y prioridades","Al aproximarte con maquinaria automotri
 ["Alcohol, fatiga y emergencias","Ante niebla espesa, lluvia intensa o humo en la ruta, ¿qué medida de seguridad debes aplicar al circular con maquinaria?",["Reducir la velocidad, encender luces bajas y neblineros (si posee), y aumentar la distancia de seguridad","Encender luces altas para ver más lejos a través de la niebla","Circular pegado al parachoques del vehículo de adelante"],"Las luces altas rebotan en la niebla y reducen aún más la visibilidad."],
 ["Alcohol, fatiga y emergencias","¿Qué importancia tiene el estado emocional (estrés, enojo o apuro) al operar maquinaria pesada?",["Aumenta las decisiones impulsivas, distracciones y maniobras bruscas con riesgo de vuelco o atropello","No influye en absoluto en la operación mecánica","Mejora la precisión hidráulica"],"Mantener la calma y concentrarse en la tarea es parte esencial de la seguridad laboral y vial."]];
 
-const SVG={
-  pare:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><polygon points="36,6 84,6 114,36 114,84 84,114 36,114 6,84 6,36" fill="#c62828" stroke="#fff" stroke-width="4"/><polygon points="38,11 82,11 109,38 109,82 82,109 38,109 11,82 11,38" fill="none" stroke="#fff" stroke-width="2.5"/><text x="60" y="69" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-weight="800" font-size="27" letter-spacing="1">PARE</text></svg>`,
-  ceda:`<svg viewBox="0 0 130 116" xmlns="http://www.w3.org/2000/svg"><polygon points="10,10 120,10 65,106" fill="#fff" stroke="#c62828" stroke-width="11" stroke-linejoin="round"/><text x="65" y="42" text-anchor="middle" fill="#1c2321" font-family="system-ui,sans-serif" font-weight="800" font-size="13">CEDA EL</text><text x="65" y="58" text-anchor="middle" fill="#1c2321" font-family="system-ui,sans-serif" font-weight="800" font-size="13">PASO</text></svg>`,
-  triangulo_lento:`<svg viewBox="0 0 120 110" xmlns="http://www.w3.org/2000/svg"><polygon points="52,10 68,10 110,82 102,96 18,96 10,82" fill="#d32f2f" stroke="#111" stroke-width="2.5"/><polygon points="55,22 65,22 96,76 91,84 29,84 24,76" fill="#ff6d00"/></svg>`,
-  rombo_inflamable:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><polygon points="60,6 114,60 60,114 6,60" fill="#d32f2f" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M60 28 C66 42 78 46 74 62 C72 70 66 74 60 74 C52 74 46 68 46 60 C46 48 56 44 60 28 Z" fill="#fff"/><text x="60" y="96" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-weight="800" font-size="16">3</text></svg>`,
-  peso_max:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="52" fill="#fff" stroke="#c62828" stroke-width="10"/><text x="60" y="69" text-anchor="middle" fill="#1c2321" font-family="system-ui,sans-serif" font-weight="800" font-size="30">10 t</text></svg>`,
-  no_camiones:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="52" fill="#fff" stroke="#c62828" stroke-width="10"/><rect x="28" y="46" width="38" height="24" rx="2" fill="#111"/><path d="M68 52 H84 L90 60 V70 H68 Z" fill="#111"/><circle cx="40" cy="73" r="5" fill="#111"/><circle cx="78" cy="73" r="5" fill="#111"/><line x1="25" y1="25" x2="95" y2="95" stroke="#c62828" stroke-width="9"/></svg>`,
-  semaforo_carril:`<svg viewBox="0 0 140 90" xmlns="http://www.w3.org/2000/svg"><rect width="140" height="90" rx="10" fill="#1c2321"/><rect x="20" y="20" width="40" height="50" rx="6" fill="#2d3835"/><path d="M30 35 L50 55 M50 35 L30 55" stroke="#ff3b30" stroke-width="6" stroke-linecap="round"/><rect x="80" y="20" width="40" height="50" rx="6" fill="#2d3835"/><path d="M100 32 V56 M91 48 L100 58 L109 48" fill="none" stroke="#4cc79b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-  altura_max:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="52" fill="#fff" stroke="#c62828" stroke-width="10"/><polygon points="52,15 68,15 60,27" fill="#1c2321"/><polygon points="52,105 68,105 60,93" fill="#1c2321"/><text x="60" y="68" text-anchor="middle" fill="#1c2321" font-family="system-ui,sans-serif" font-weight="800" font-size="26">4,2 m</text></svg>`,
-  pendiente_10:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><polygon points="60,6 114,60 60,114 6,60" fill="#f9c80e" stroke="#111" stroke-width="4" stroke-linejoin="round"/><polygon points="28,78 92,78 92,50" fill="#111"/><text x="58" y="48" text-anchor="middle" fill="#111" font-family="system-ui,sans-serif" font-weight="800" font-size="16">10%</text></svg>`,
-  lecho_frenado:`<svg viewBox="0 0 140 110" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="120" height="90" rx="8" fill="#1565c0" stroke="#fff" stroke-width="3"/><line x1="48" y1="22" x2="48" y2="88" stroke="#fff" stroke-width="8"/><path d="M48 76 L88 32" stroke="#c62828" stroke-width="8" stroke-dasharray="7 5"/><rect x="78" y="20" width="22" height="14" rx="2" fill="#fff"/><text x="70" y="94" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-size="9" font-weight="700">LECHO FRENADO</text></svg>`,
-  vel_min_60:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="52" fill="#1565c0" stroke="#fff" stroke-width="4"/><text x="60" y="73" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-weight="800" font-size="40">60</text></svg>`,
-  angostamiento:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><polygon points="60,6 114,60 60,114 6,60" fill="#f9c80e" stroke="#111" stroke-width="4" stroke-linejoin="round"/><polygon points="60,13 107,60 60,107 13,60" fill="none" stroke="#111" stroke-width="2"/><path d="M40 88 V66 L48 54 V32 M80 88 V66 L72 54 V32" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-  no_bloquear:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect x="12" y="12" width="96" height="96" rx="8" fill="#f9c80e" stroke="#111" stroke-width="4"/><line x1="12" y1="12" x2="108" y2="108" stroke="#111" stroke-width="5"/><line x1="108" y1="12" x2="12" y2="108" stroke="#111" stroke-width="5"/><line x1="12" y1="60" x2="108" y2="60" stroke="#111" stroke-width="3"/><line x1="60" y1="12" x2="60" y2="108" stroke="#111" stroke-width="3"/></svg>`,
-  trabajos:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><polygon points="60,6 114,60 60,114 6,60" fill="#f57c00" stroke="#111" stroke-width="4" stroke-linejoin="round"/><polygon points="60,13 107,60 60,107 13,60" fill="none" stroke="#111" stroke-width="2"/><circle cx="54" cy="42" r="6" fill="#111"/><path d="M46 52 L60 52 L68 72 L52 72 Z" fill="#111"/><path d="M62 60 L82 78 M76 78 L88 78 L82 84 Z" fill="#111" stroke="#111" stroke-width="3"/></svg>`,
-  s137:`<svg viewBox="0 0 360 110" xmlns="http://www.w3.org/2000/svg"><polygon points="44,10 80,10 104,34 104,70 80,94 44,94 20,70 20,34" fill="#c62828" stroke="#fff" stroke-width="3"/><text x="62" y="60" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-weight="800" font-size="21">PARE</text><polygon points="180,10 226,52 180,94 134,52" fill="#f9c80e" stroke="#111" stroke-width="3.5"/><path d="M188 76 C188 64 168 60 168 50 C168 40 188 38 188 26 M180 34 L188 24 L196 34" fill="none" stroke="#111" stroke-width="5.5" stroke-linecap="round"/><polygon points="298,10 344,52 298,94 252,52" fill="#f9c80e" stroke="#111" stroke-width="3.5"/><circle cx="298" cy="52" r="17" fill="none" stroke="#111" stroke-width="4.5" stroke-dasharray="22 10"/></svg>`,
-  s138:`<svg viewBox="0 0 360 110" xmlns="http://www.w3.org/2000/svg"><polygon points="20,16 104,16 62,92" fill="#fff" stroke="#c62828" stroke-width="9" stroke-linejoin="round"/><polygon points="180,10 226,52 180,94 134,52" fill="#f9c80e" stroke="#111" stroke-width="3.5"/><path d="M170 74 V54 Q170 40 186 40 H194 M186 32 L196 40 L186 48" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"/><circle cx="298" cy="52" r="40" fill="#fff" stroke="#c62828" stroke-width="8"/><path d="M284 72 V44 A14 14 0 0 1 312 44 V66 M304 58 L312 68 L320 58" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"/><line x1="270" y1="24" x2="326" y2="80" stroke="#c62828" stroke-width="7.5"/></svg>`,
-  s139:`<svg viewBox="0 0 360 110" xmlns="http://www.w3.org/2000/svg"><circle cx="62" cy="52" r="40" fill="#fff" stroke="#c62828" stroke-width="8"/><path d="M62 74 V32 M52 42 L62 30 L72 42" fill="none" stroke="#111" stroke-width="6.5" stroke-linecap="round"/><line x1="34" y1="24" x2="90" y2="80" stroke="#c62828" stroke-width="7.5"/><circle cx="180" cy="52" r="40" fill="#fff" stroke="#c62828" stroke-width="8"/><text x="180" y="67" text-anchor="middle" fill="#111" font-family="system-ui,sans-serif" font-weight="800" font-size="42">E</text><line x1="152" y1="24" x2="208" y2="80" stroke="#c62828" stroke-width="7.5"/><polygon points="298,10 344,52 298,94 252,52" fill="#f9c80e" stroke="#111" stroke-width="3.5"/><path d="M268 62 H284 Q298 38 312 62 H328" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"/></svg>`,
-  s140:`<svg viewBox="0 0 360 110" xmlns="http://www.w3.org/2000/svg"><circle cx="62" cy="52" r="40" fill="#fff" stroke="#c62828" stroke-width="8"/><path d="M40 52 H80 M70 42 L82 52 L70 62" fill="none" stroke="#111" stroke-width="7" stroke-linecap="round"/><polygon points="180,10 226,52 180,94 134,52" fill="#f9c80e" stroke="#111" stroke-width="3.5"/><path d="M166 72 Q174 52 166 32 M194 72 Q186 52 194 32" fill="none" stroke="#111" stroke-width="5.5" stroke-linecap="round"/><polygon points="298,10 344,52 298,94 252,52" fill="#f9c80e" stroke="#111" stroke-width="3.5"/><circle cx="289" cy="36" r="5" fill="#111"/><path d="M289 42 V62 L283 76 M289 62 L295 76" stroke="#111" stroke-width="4" stroke-linecap="round"/><circle cx="309" cy="42" r="4.5" fill="#111"/><path d="M309 47 V63 L304 76 M309 63 L314 76" stroke="#111" stroke-width="3.5" stroke-linecap="round"/></svg>`,
-  s141:`<svg viewBox="0 0 360 110" xmlns="http://www.w3.org/2000/svg"><circle cx="62" cy="52" r="40" fill="#fff" stroke="#c62828" stroke-width="8"/><rect x="64" y="42" width="22" height="18" rx="3" fill="#111"/><path d="M36 52 H56 M50 45 L58 52 L50 59" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/><circle cx="180" cy="52" r="40" fill="#fff" stroke="#c62828" stroke-width="8"/><path d="M160 48 H172 L188 38 V66 L172 56 H160 Z" fill="#111"/><line x1="152" y1="24" x2="208" y2="80" stroke="#c62828" stroke-width="7.5"/><circle cx="298" cy="52" r="40" fill="#fff" stroke="#c62828" stroke-width="8"/><text x="298" y="64" text-anchor="middle" fill="#111" font-family="system-ui,sans-serif" font-weight="800" font-size="34">50</text></svg>`,
-  s142:`<svg viewBox="0 0 360 110" xmlns="http://www.w3.org/2000/svg"><polygon points="62,10 108,52 62,94 16,52" fill="#f9c80e" stroke="#111" stroke-width="3.5"/><line x1="42" y1="34" x2="82" y2="70" stroke="#111" stroke-width="7"/><line x1="82" y1="34" x2="42" y2="70" stroke="#111" stroke-width="7"/><circle cx="180" cy="52" r="40" fill="#fff" stroke="#c62828" stroke-width="8"/><rect x="158" y="40" width="16" height="24" rx="3" fill="#c62828"/><rect x="186" y="40" width="16" height="24" rx="3" fill="#111"/><circle cx="298" cy="52" r="40" fill="#fff" stroke="#c62828" stroke-width="8"/><polygon points="262,44 262,60 272,52" fill="#111"/><polygon points="334,44 334,60 324,52" fill="#111"/><text x="298" y="58" text-anchor="middle" fill="#111" font-family="system-ui,sans-serif" font-weight="800" font-size="18">2,4m</text></svg>`,
-  s143:`<svg viewBox="0 0 360 110" xmlns="http://www.w3.org/2000/svg"><polygon points="62,10 108,52 62,94 16,52" fill="#f9c80e" stroke="#111" stroke-width="3.5"/><rect x="48" y="30" width="28" height="15" rx="3" fill="#111"/><path d="M52 50 Q44 62 56 72 M72 50 Q80 62 68 72" fill="none" stroke="#111" stroke-width="3.5" stroke-linecap="round"/><polygon points="180,10 226,52 180,94 134,52" fill="#f9c80e" stroke="#111" stroke-width="3.5"/><path d="M180 30 V74 M158 52 H202" stroke="#111" stroke-width="8"/><circle cx="298" cy="52" r="40" fill="#1565c0" stroke="#c62828" stroke-width="8"/><line x1="270" y1="24" x2="326" y2="80" stroke="#c62828" stroke-width="7.5"/><line x1="326" y1="24" x2="270" y2="80" stroke="#c62828" stroke-width="7.5"/></svg>`,
-  s144:`<svg viewBox="0 0 360 110" xmlns="http://www.w3.org/2000/svg"><circle cx="62" cy="52" r="40" fill="#fff" stroke="#c62828" stroke-width="8"/><path d="M74 74 V48 Q74 38 62 38 H46 M54 30 L44 38 L54 46" fill="none" stroke="#111" stroke-width="6.5" stroke-linecap="round"/><line x1="34" y1="24" x2="90" y2="80" stroke="#c62828" stroke-width="7.5"/><polygon points="180,10 226,52 180,94 134,52" fill="#f9c80e" stroke="#111" stroke-width="3.5"/><polygon points="164,44 196,44 180,72" fill="#fff" stroke="#c62828" stroke-width="5"/><polygon points="298,10 344,52 298,94 252,52" fill="#f9c80e" stroke="#111" stroke-width="3.5"/><path d="M268 46 H284 Q298 70 312 46 H328" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round"/></svg>`
-};
-const lsGet=(k,def='')=>{try{return localStorage.getItem(k)??def}catch(e){return def}};
-const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const THEME_KEY='clase_d_v1_theme';
 const PREFS_KEY='clase_d_v1_prefs';
 const STATS_KEY='clase_d_v1_stats';
@@ -378,8 +252,6 @@ function themeLabel(){
 }
 applyTheme(lsGet(THEME_KEY,'auto'));
 
-const shuf=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
-const fmt=s=>`${String(Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`;
 const mkQ=(d,idx)=>({id:idx,t:d[0],q:d[1],o:shuf([{k:0,x:d[2][0]},{k:1,x:d[2][1]},{k:2,x:d[2][2]}]),a:0,e:d[3],s:d[4]||null});
 
 function home(){if(S&&S.tm)clearInterval(S.tm);S=null;draw(true);}
@@ -634,28 +506,8 @@ function draw(scroll=true){
     </div>`;
 }
 
-const ADSENSE_CONFIG={
-  client:'ca-pub-6710495423890962',
-  slots:{home:'',result:''}
-};
-function adSlotHtml(pos){
-  const slot=ADSENSE_CONFIG.slots[pos];
-  if(!ADSENSE_CONFIG.client||!slot) return '';
-  return `<div class="ad-wrap"><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="${ADSENSE_CONFIG.client}" data-ad-slot="${slot}" data-ad-format="auto" data-full-width-responsive="true"></ins></div>`;
-}
-function initAds(){
-  if(!ADSENSE_CONFIG.client) return;
-  try{
-    document.querySelectorAll('.adsbygoogle').forEach(el=>{
-      if(!el.dataset.init){(window.adsbygoogle=window.adsbygoogle||[]).push({});el.dataset.init='1';}
-    });
-  }catch(e){}
-}
 
 draw();
-if('serviceWorker' in navigator && location.protocol!=='file:'){
-  navigator.serviceWorker.register('./sw.js').catch(()=>{});
-}
 </script>
 </body>
 </html>

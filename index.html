@@ -74,163 +74,7 @@
 </script>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6710495423890962"
      crossorigin="anonymous"></script>
-<style>
-:root{
-  --bg:#f6f7f4;--card:#fff;--tx:#1c2321;--mu:#5f6b66;--ac:#0b6b4f;--ac-soft:#e6f2ed;--on:#fff;
-  --ok:#1b7f43;--okb:#e3f4ea;--bad:#b3261e;--badb:#fbe7e5;--warn:#a65d00;--warnb:#fff4df;--bd:#dfe3df;
-  color-scheme:light;box-sizing:border-box;
-  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#121715;--card:#1c2421;--tx:#e8eeeb;--mu:#9aa8a2;--ac:#4cc79b;--ac-soft:#173329;--on:#07241a;
-    --ok:#6fd49a;--okb:#16301f;--bad:#ff8a80;--badb:#3a1c1a;--warn:#f5b942;--warnb:#362912;--bd:#2d3835;color-scheme:dark
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#121715;--card:#1c2421;--tx:#e8eeeb;--mu:#9aa8a2;--ac:#4cc79b;--ac-soft:#173329;--on:#07241a;
-  --ok:#6fd49a;--okb:#16301f;--bad:#ff8a80;--badb:#3a1c1a;--warn:#f5b942;--warnb:#362912;--bd:#2d3835;color-scheme:dark
-}
-*{box-sizing:border-box}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
-#app{max-width:680px;margin:0 auto;padding:16px 16px 48px}
-h1{font-size:25px;line-height:1.2;margin:4px 0 2px}
-h2{font-size:17px;margin:20px 0 10px}
-.mu{color:var(--mu)}.sm{font-size:13px}.xs{font-size:12px}
-.hdr{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:4px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px 16px;margin:12px 0}
-.card-compact{padding:12px 15px;margin:10px 0}
-button{font:inherit;color:inherit;cursor:pointer;transition:background .15s,border-color .15s,transform .05s,opacity .15s}
-button:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
-.icon-btn{background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:6px 12px;font-size:13px;white-space:nowrap}
-.big,.sec,.opt,.nx,.prev-btn{display:block;width:100%;border-radius:12px;padding:13px 16px;text-align:left;border:1px solid var(--bd);background:var(--card)}
-.big,.nx{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:600;text-align:center;margin:10px 0}
-.nx:disabled{opacity:.42;cursor:default}
-.sec{margin-top:8px;text-align:center;font-weight:500}
-.sec:hover,.chip:hover,.opt:hover:not(:disabled),.icon-btn:hover,.prev-btn:hover,.qnum:hover{border-color:var(--ac)}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid var(--bd);background:var(--card);border-radius:999px;padding:8px 13px;font-size:14px;display:inline-flex;align-items:center;gap:6px}
-.chip.active{border-color:var(--ac);background:var(--ac-soft);color:var(--ac);font-weight:600}
-.chip .cnt{font-size:12px;color:var(--mu)}
-.opt{margin:9px 0;display:flex;align-items:flex-start;gap:10px;line-height:1.4}
-.opt .k{flex:0 0 auto;width:23px;height:23px;border-radius:6px;border:1px solid var(--bd);display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--mu);margin-top:1px}
-.opt.sel{border-color:var(--ac);background:var(--ac-soft);box-shadow:inset 0 0 0 1px var(--ac)}
-.opt.sel .k{border-color:var(--ac);color:var(--ac)}
-.opt.ok{background:var(--okb);border-color:var(--ok)}
-.opt.ok .k{border-color:var(--ok);color:var(--ok)}
-.opt.bad{background:var(--badb);border-color:var(--bad)}
-.opt.bad .k{border-color:var(--bad);color:var(--bad)}
-.top{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mu);gap:8px}
-.bar{height:6px;background:var(--bd);border-radius:6px;margin:8px 0 12px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--ac);transition:width .2s ease}
-.tag{display:inline-block;font-size:12px;border:1px solid var(--bd);border-radius:6px;padding:2px 8px;margin-right:6px;margin-bottom:4px}
-.dbl{border-color:var(--ac);color:var(--ac);font-weight:600;background:var(--ac-soft)}
-.flg-tag{border-color:var(--warn);color:var(--warn);background:var(--warnb);font-weight:600}
-.svg-box{display:flex;flex-direction:column;justify-content:center;align-items:center;margin:10px 0 6px;padding:10px;border-radius:12px;background:var(--bg);border:1px solid var(--bd)}
-.svg-box svg{max-width:220px;max-height:135px;width:auto;height:auto;display:block}
-.svg-cap{font-size:11px;color:var(--mu);margin-top:6px}
-.q{font-size:19px;font-weight:600;margin:10px 0 12px;line-height:1.35}
-.fb{border-radius:12px;padding:12px 14px;margin:12px 0;background:var(--card);border:1px solid var(--bd)}
-.fb.ok{border-color:var(--ok);background:var(--okb)}
-.fb.bad{border-color:var(--bad);background:var(--badb)}
-.fb.warn{border-color:var(--warn);background:var(--warnb)}
-.nav-row{display:flex;gap:8px;margin:12px 0}
-.nav-row .prev-btn{flex:1;text-align:center}
-.nav-row .nx{flex:2;margin:0}
-.flag-btn{flex:0 0 auto;border-radius:12px;padding:12px 13px;border:1px solid var(--bd);background:var(--card);font-size:14px;white-space:nowrap}
-.flag-btn.on{border-color:var(--warn);background:var(--warnb);color:var(--warn);font-weight:600}
-.res{font-size:22px;font-weight:700}.pass{color:var(--ok)}.fail{color:var(--bad)}
-.link{background:none;border:0;color:var(--ac);padding:0;text-decoration:underline;font-size:14px}
-.topic-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--bd);font-size:14px;gap:8px}
-.topic-row:last-child{border-bottom:0}
-.warn-pill{background:var(--badb);color:var(--bad);border:1px solid var(--bad);border-radius:999px;padding:2px 8px;font-size:12px;font-weight:600}
-.ok-pill{background:var(--okb);color:var(--ok);border:1px solid var(--ok);border-radius:999px;padding:2px 8px;font-size:12px;font-weight:600}
-.row-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
-.kb-hint{display:none;text-align:center;margin-top:8px}
-@media (hover:hover) and (pointer:fine){.kb-hint{display:block}}
-
-.hdr-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
-.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0 4px}
-.stat-box{background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:9px 8px;text-align:center}
-.stat-val{font-size:18px;font-weight:700;line-height:1.2}
-.stat-lbl{font-size:12px;color:var(--mu);margin-top:2px}
-.weak-row{display:flex;align-items:center;gap:10px;margin:8px 0}
-.weak-name{flex:1;font-size:14px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.weak-bar{width:90px;height:7px;background:var(--bd);border-radius:99px;overflow:hidden;flex:0 0 auto}
-.weak-bar i{display:block;height:100%;border-radius:99px}
-.weak-pct{width:42px;text-align:right;font-size:13px;font-weight:600;flex:0 0 auto}
-.inp{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit;margin:4px 0 8px}
-.inp:focus{border-color:var(--ac)}
-.lbl{display:block;font-size:13px;font-weight:600;margin-top:4px}
-.err-msg{color:var(--bad);font-size:13px;margin:4px 0 8px;font-weight:500}
-.ok-msg{color:var(--ok);font-size:13px;margin:6px 0 0;font-weight:500}
-.chip .acc{font-size:11px;font-weight:600;padding:1px 6px;border-radius:999px;background:var(--bg);border:1px solid var(--bd)}
-.chip .acc.good{color:var(--ok);border-color:var(--ok)}
-.chip .acc.mid{color:var(--tx)}
-.chip .acc.low{color:var(--bad);border-color:var(--bad)}
-
-/* Onboarding compact 2-col input row on wider screens */
-.form-row{display:grid;grid-template-columns:1fr;gap:8px}
-@media (min-width:540px){.form-row{grid-template-columns:1.35fr 1fr;gap:10px}}
-.guest-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.guest-bar .sec{width:auto;margin:0;padding:10px 16px;white-space:nowrap}
-@media (max-width:539px){.guest-bar .sec{width:100%}}
-
-/* Exam navigator grid & timer */
-.clk-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-variant-numeric:tabular-nums}
-.clk-pill.warn{border-color:var(--bad);background:var(--badb);color:var(--bad);font-weight:700}
-.qmap-wrap{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:10px 12px;margin:8px 0 12px}
-.qmap-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
-.qmap-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(32px,1fr));gap:5px;margin-top:8px}
-.qnum{height:30px;border-radius:8px;border:1px solid var(--bd);background:var(--bg);font-size:12px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;position:relative;padding:0}
-.qnum.ans{background:var(--ac-soft);border-color:var(--ac);color:var(--ac)}
-.qnum.cur{background:var(--ac);border-color:var(--ac);color:var(--on)}
-.qnum.flg::after{content:'';position:absolute;top:2px;right:2px;width:6px;height:6px;border-radius:50%;background:var(--warn)}
-.qmap-leg{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px;font-size:11px;color:var(--mu)}
-.qmap-leg span{display:inline-flex;align-items:center;gap:4px}
-.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
-
-/* Session controls & switches */
-.ctrl-bar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
-.seg{display:inline-flex;background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:2px;gap:2px}
-.seg button{border:0;background:transparent;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;color:var(--mu)}
-.seg button.on{background:var(--ac);color:var(--on)}
-.chk-lbl{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mu);cursor:pointer;user-select:none}
-.chk-lbl input{accent-color:var(--ac);width:15px;height:15px;margin:0}
-
-/* Exam history mini chart */
-.hist-bars{display:flex;align-items:flex-end;gap:6px;height:46px;margin-top:10px;padding-top:6px}
-.hist-bar{flex:1;max-width:34px;display:flex;flex-direction:column;align-items:center;gap:2px;height:100%;justify-content:flex-end}
-.hist-bar i{display:block;width:100%;border-radius:4px 4px 2px 2px;min-height:6px}
-.hist-bar span{font-size:10px;color:var(--mu);font-variant-numeric:tabular-nums}
-.backup-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-.backup-row .sec{flex:1;min-width:160px;margin:0;padding:10px 12px;font-size:14px}
-
-/* AdSense, guía informativa y pie de página */
-.ad-wrap{margin:14px 0;min-height:90px;display:flex;align-items:center;justify-content:center;border-radius:12px;overflow:hidden}
-.ad-wrap:empty{display:none;min-height:0;margin:0}
-.guide-card details{border-top:1px solid var(--bd);padding:9px 0}
-.guide-card details:first-of-type{margin-top:8px}
-.guide-card summary{cursor:pointer;font-weight:600;font-size:14px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:8px}
-.guide-card summary::-webkit-details-marker{display:none}
-.guide-card summary::after{content:'+';color:var(--ac);font-weight:700;font-size:16px}
-.guide-card details[open] summary::after{content:'−'}
-.guide-card details p{margin:6px 0 2px;font-size:13px;color:var(--mu);line-height:1.5}
-.site-footer{margin-top:22px;padding-top:14px;border-top:1px solid var(--bd);font-size:12px;color:var(--mu);line-height:1.55}
-.site-footer a{color:var(--ac);text-decoration:none;font-weight:500}
-.site-footer a:hover{text-decoration:underline}
-.footer-links{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
-.brand{display:flex;align-items:center;gap:12px}
-.brand-logo{width:46px;height:46px;border-radius:12px;flex:0 0 auto;display:block}
-.free-banner{display:flex;align-items:center;flex-wrap:wrap;gap:8px;background:var(--ac);color:var(--on);border-radius:14px;padding:11px 14px;font-size:14px;font-weight:600;margin:12px 0 6px;box-shadow:0 2px 10px rgba(11,107,79,.16)}
-.free-pill{background:var(--on);color:var(--ac);font-weight:800;font-size:12px;letter-spacing:.04em;padding:3px 9px;border-radius:999px;text-transform:uppercase;white-space:nowrap}
-.lic-nav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
-.lic-tab{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:13px;font-weight:600;text-decoration:none}
-.lic-tab:hover{border-color:var(--ac)}
-.lic-tab.on{background:var(--ac-soft);border-color:var(--ac);color:var(--ac)}
-.lic-tab.soon{opacity:.65;cursor:default}
-</style>
+<link rel="stylesheet" href="./styles.css">
 </head>
 <body>
 <div id="app">
@@ -254,6 +98,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-off
     </footer>
   </main>
 </div>
+<script src="./shared.js"></script>
 <script>
 // Formato: [tema, pregunta, [correcta, distractor1, distractor2], explicación, puntos (2 = doble), svgKey]
 const A="Alcohol y fatiga",
@@ -271,79 +116,6 @@ const A="Alcohol y fatiga",
 
 const CONASET_DOUBLE_TOPICS=[A,V,TS];
 
-// Diagramas limpios (sin revelar la respuesta antes de contestar)
-const SVG={
-  pare:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><polygon points="36,6 84,6 114,36 114,84 84,114 36,114 6,84 6,36" fill="#c62828" stroke="#fff" stroke-width="4"/><polygon points="38,11 82,11 109,38 109,82 82,109 38,109 11,82 11,38" fill="none" stroke="#fff" stroke-width="2.5"/><text x="60" y="69" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-weight="800" font-size="27" letter-spacing="1">PARE</text></svg>`,
-  ceda:`<svg viewBox="0 0 130 116" xmlns="http://www.w3.org/2000/svg"><polygon points="10,10 120,10 65,106" fill="#fff" stroke="#c62828" stroke-width="11" stroke-linejoin="round"/><text x="65" y="42" text-anchor="middle" fill="#1c2321" font-family="system-ui,sans-serif" font-weight="800" font-size="13">CEDA EL</text><text x="65" y="58" text-anchor="middle" fill="#1c2321" font-family="system-ui,sans-serif" font-weight="800" font-size="13">PASO</text></svg>`,
-  peligro:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><polygon points="60,6 114,60 60,114 6,60" fill="#f9c80e" stroke="#111" stroke-width="4" stroke-linejoin="round"/><polygon points="60,13 107,60 60,107 13,60" fill="none" stroke="#111" stroke-width="2"/><path d="M56 34h8l-1.5 34h-5z" fill="#111"/><circle cx="60" cy="80" r="4.5" fill="#111"/></svg>`,
-  fin_restriccion:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="52" fill="#fff" stroke="#111" stroke-width="3"/><g opacity="0.35"><rect x="34" y="45" width="20" height="30" rx="4" fill="#111"/><rect x="66" y="45" width="20" height="30" rx="4" fill="#c62828"/></g><line x1="25" y1="95" x2="95" y2="25" stroke="#111" stroke-width="7"/><line x1="25" y1="87" x2="87" y2="25" stroke="#111" stroke-width="2.5"/><line x1="33" y1="95" x2="95" y2="33" stroke="#111" stroke-width="2.5"/></svg>`,
-  rotonda:`<svg viewBox="0 0 180 130" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="130" rx="10" fill="#3a4440"/><path d="M0 50h46M0 80h46M134 50h46M134 80h46M75 0v22M105 0v22M75 108v22M105 108v22" stroke="#5f6b66" stroke-width="2"/><circle cx="90" cy="65" r="42" fill="#3a4440" stroke="#dfe3df" stroke-width="2" stroke-dasharray="6 5"/><circle cx="90" cy="65" r="20" fill="#2d6a4f" stroke="#fff" stroke-width="2"/><path d="M114 48 A28 28 0 0 0 74 42" fill="none" stroke="#fff" stroke-width="2" marker-end="url(#arr)"/><defs><marker id="arr" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 1L10 5L0 9z" fill="#fff"/></marker></defs><rect x="82" y="29" width="18" height="10" rx="2" fill="#4cc79b"/><rect x="20" y="68" width="18" height="10" rx="2" fill="#ff8a80"/><text x="29" y="92" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-size="9">Entra</text></svg>`,
-  eje_discontinuo:`<svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="100" rx="10" fill="#3a4440"/><line x1="10" y1="12" x2="170" y2="12" stroke="#dfe3df" stroke-width="2"/><line x1="10" y1="88" x2="170" y2="88" stroke="#dfe3df" stroke-width="2"/><line x1="12" y1="50" x2="168" y2="50" stroke="#fff" stroke-width="4" stroke-dasharray="16 12"/><rect x="35" y="58" width="28" height="14" rx="3" fill="#4cc79b"/><path d="M68 65 Q95 65 110 35" fill="none" stroke="#f9c80e" stroke-width="2" stroke-dasharray="4 3"/></svg>`,
-  solera_amarilla:`<svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="100" rx="10" fill="#3a4440"/><rect x="0" y="68" width="180" height="32" fill="#cfd6d2"/><rect x="0" y="60" width="180" height="10" fill="#f9c80e"/><rect x="65" y="30" width="48" height="22" rx="4" fill="#9aa8a2"/><circle cx="76" cy="52" r="5" fill="#1c2321"/><circle cx="102" cy="52" r="5" fill="#1c2321"/><line x1="58" y1="22" x2="120" y2="54" stroke="#ff5252" stroke-width="4"/></svg>`,
-  ciclista_15m:`<svg viewBox="0 0 180 110" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="110" rx="10" fill="#3a4440"/><rect x="24" y="28" width="44" height="54" rx="8" fill="#4cc79b"/><circle cx="136" cy="40" r="7" fill="none" stroke="#fff" stroke-width="2.5"/><circle cx="136" cy="70" r="7" fill="none" stroke="#fff" stroke-width="2.5"/><line x1="136" y1="40" x2="136" y2="70" stroke="#f9c80e" stroke-width="3"/><line x1="72" y1="55" x2="126" y2="55" stroke="#fff" stroke-width="2" stroke-dasharray="3 3"/><text x="99" y="49" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-weight="700" font-size="12">? m</text></svg>`,
-  brazo_izq:`<svg viewBox="0 0 140 110" xmlns="http://www.w3.org/2000/svg"><rect width="140" height="110" rx="10" fill="#3a4440"/><rect x="58" y="34" width="48" height="44" rx="8" fill="#4cc79b"/><line x1="58" y1="48" x2="18" y2="48" stroke="#f9c80e" stroke-width="6" stroke-linecap="round"/><path d="M24 38 L10 48 L24 58" fill="none" stroke="#f9c80e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="82" y="60" text-anchor="middle" fill="#07241a" font-family="system-ui,sans-serif" font-size="10" font-weight="700">AUTO</text></svg>`,
-  apoyacabezas:`<svg viewBox="0 0 150 120" xmlns="http://www.w3.org/2000/svg"><rect width="150" height="120" rx="10" fill="var(--card)"/><rect x="35" y="24" width="20" height="32" rx="6" fill="#5f6b66"/><rect x="38" y="58" width="18" height="48" rx="6" fill="#5f6b66"/><circle cx="84" cy="40" r="15" fill="#9aa8a2"/><path d="M74 56h20v44H74z" fill="#9aa8a2"/><line x1="56" y1="40" x2="68" y2="40" stroke="#c62828" stroke-width="2.5"/><text x="62" y="20" text-anchor="middle" fill="#c62828" font-family="system-ui,sans-serif" font-weight="700" font-size="11">? cm</text></svg>`,
-  trabajos:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><polygon points="60,6 114,60 60,114 6,60" fill="#f57c00" stroke="#111" stroke-width="4" stroke-linejoin="round"/><polygon points="60,13 107,60 60,107 13,60" fill="none" stroke="#111" stroke-width="2"/><circle cx="54" cy="42" r="6" fill="#111"/><path d="M46 52 L60 52 L68 72 L52 72 Z" fill="#111"/><path d="M62 60 L82 78 M76 78 L88 78 L82 84 Z" fill="#111" stroke="#111" stroke-width="3"/></svg>`,
-  cruce_ferro:`<svg viewBox="0 0 130 110" xmlns="http://www.w3.org/2000/svg"><line x1="20" y1="20" x2="110" y2="90" stroke="#c62828" stroke-width="18" stroke-linecap="round"/><line x1="110" y1="20" x2="20" y2="90" stroke="#c62828" stroke-width="18" stroke-linecap="round"/><line x1="20" y1="20" x2="110" y2="90" stroke="#fff" stroke-width="10" stroke-linecap="round"/><line x1="110" y1="20" x2="20" y2="90" stroke="#fff" stroke-width="10" stroke-linecap="round"/></svg>`,
-  estacionar_subida:`<svg viewBox="0 0 180 110" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="110" rx="10" fill="#3a4440"/><path d="M0 95 L180 35 L180 110 L0 110 Z" fill="#5f6b66"/><g transform="translate(88,52) rotate(-18)"><rect x="-30" y="-12" width="60" height="22" rx="5" fill="#4cc79b"/><rect x="-16" y="-22" width="32" height="12" rx="3" fill="#e6f2ed"/><circle cx="-18" cy="12" r="6" fill="#111"/><circle cx="18" cy="12" r="6" fill="#111" stroke="#f9c80e" stroke-width="2"/></g><text x="34" y="24" fill="#fff" font-family="system-ui,sans-serif" font-size="11" font-weight="600">Subida ↗</text></svg>`,
-  paso_obligado:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="52" fill="#1565c0" stroke="#fff" stroke-width="4"/><path d="M36 36 L78 78 M56 80 L80 80 L80 56" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-  carabinero_frente:`<svg viewBox="0 0 140 120" xmlns="http://www.w3.org/2000/svg"><rect width="140" height="120" rx="10" fill="var(--card)"/><circle cx="70" cy="28" r="11" fill="#2e5939"/><rect x="57" y="15" width="26" height="6" rx="2" fill="#1b3b24"/><rect x="54" y="42" width="32" height="38" rx="6" fill="#2e5939"/><line x1="54" y1="50" x2="26" y2="54" stroke="#2e5939" stroke-width="8" stroke-linecap="round"/><line x1="86" y1="50" x2="114" y2="54" stroke="#2e5939" stroke-width="8" stroke-linecap="round"/><rect x="58" y="80" width="10" height="28" rx="3" fill="#1b3b24"/><rect x="72" y="80" width="10" height="28" rx="3" fill="#1b3b24"/></svg>`,
-  estacionar_bajada:`<svg viewBox="0 0 180 110" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="110" rx="10" fill="#3a4440"/><path d="M0 35 L180 95 L180 110 L0 110 Z" fill="#5f6b66"/><g transform="translate(92,52) rotate(18)"><rect x="-30" y="-12" width="60" height="22" rx="5" fill="#4cc79b"/><rect x="-16" y="-22" width="32" height="12" rx="3" fill="#e6f2ed"/><circle cx="-18" cy="12" r="6" fill="#111"/><circle cx="18" cy="12" r="6" fill="#111" stroke="#f9c80e" stroke-width="2"/></g><text x="122" y="24" fill="#fff" font-family="system-ui,sans-serif" font-size="11" font-weight="600">Bajada ↘</text></svg>`,
-  tachas_rojas:`<svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="100" rx="10" fill="#3a4440"/><line x1="12" y1="50" x2="168" y2="50" stroke="#fff" stroke-width="5"/><rect x="34" y="45" width="10" height="10" rx="2" fill="#ff3b30"/><rect x="85" y="45" width="10" height="10" rx="2" fill="#ff3b30"/><rect x="136" y="45" width="10" height="10" rx="2" fill="#ff3b30"/></svg>`,
-  zona_achurada:`<svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="100" rx="10" fill="#3a4440"/><polygon points="20,76 160,76 130,24 50,24" fill="none" stroke="#fff" stroke-width="3"/><g stroke="#fff" stroke-width="3"><line x1="48" y1="76" x2="68" y2="24"/><line x1="72" y1="76" x2="92" y2="24"/><line x1="96" y1="76" x2="116" y2="24"/><line x1="120" y1="76" x2="136" y2="35"/></g></svg>`,
-  luz_roja_flecha:`<svg viewBox="0 0 90 130" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="8" width="50" height="114" rx="12" fill="#1c2321" stroke="#5f6b66" stroke-width="2"/><circle cx="45" cy="32" r="13" fill="#ff3b30"/><circle cx="45" cy="65" r="13" fill="#3a4440"/><circle cx="45" cy="98" r="13" fill="#16301f"/><path d="M36 98h16m-5-6 6 6-6 6" fill="none" stroke="#4cc79b" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-  zona_30:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="52" fill="#fff" stroke="#c62828" stroke-width="10"/><text x="60" y="72" text-anchor="middle" fill="#1c2321" font-family="system-ui,sans-serif" font-weight="800" font-size="38">30</text></svg>`,
-  viraje_izq_doble:`<svg viewBox="0 0 160 130" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="130" rx="10" fill="#3a4440"/><path d="M55 0v130M105 0v130M0 45h160M0 85h160" fill="none" stroke="#5f6b66" stroke-width="2"/><rect x="55" y="45" width="50" height="40" fill="#3a4440"/><line x1="80" y1="0" x2="80" y2="42" stroke="#fff" stroke-width="2" stroke-dasharray="5 4"/><line x1="80" y1="88" x2="80" y2="130" stroke="#fff" stroke-width="2" stroke-dasharray="5 4"/><line x1="0" y1="65" x2="52" y2="65" stroke="#fff" stroke-width="2" stroke-dasharray="5 4"/><line x1="108" y1="65" x2="160" y2="65" stroke="#fff" stroke-width="2" stroke-dasharray="5 4"/><rect x="85" y="96" width="14" height="22" rx="3" fill="#4cc79b"/><path d="M92 94 Q92 55 46 55" fill="none" stroke="#f9c80e" stroke-width="3" stroke-dasharray="4 3"/></svg>`,
-  curva_centrifuga:`<svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="110" rx="10" fill="#3a4440"/><path d="M18 96 Q25 22 142 22" fill="none" stroke="#5f6b66" stroke-width="34" stroke-linecap="round"/><path d="M18 96 Q25 22 142 22" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 5"/><rect x="44" y="34" width="22" height="12" rx="3" transform="rotate(-38 55 40)" fill="#4cc79b"/><path d="M55 40 L28 16" stroke="#ff5252" stroke-width="3"/><text x="20" y="16" fill="#ff8a80" font-family="system-ui,sans-serif" font-size="9" font-weight="700">F. centrífuga</text></svg>`,
-  doble_fila:`<svg viewBox="0 0 180 105" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="105" rx="10" fill="#3a4440"/><rect x="0" y="78" width="180" height="27" fill="#cfd6d2"/><rect x="55" y="54" width="52" height="20" rx="4" fill="#9aa8a2"/><rect x="55" y="26" width="52" height="20" rx="4" fill="#ff8a80"/><line x1="48" y1="20" x2="114" y2="52" stroke="#c62828" stroke-width="4"/><line x1="114" y1="20" x2="48" y2="52" stroke="#c62828" stroke-width="4"/></svg>`,
-  paso_cebra:`<svg viewBox="0 0 180 110" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="110" rx="10" fill="#3a4440"/><g fill="#fff"><rect x="65" y="10" width="50" height="10" rx="2"/><rect x="65" y="28" width="50" height="10" rx="2"/><rect x="65" y="46" width="50" height="10" rx="2"/><rect x="65" y="64" width="50" height="10" rx="2"/><rect x="65" y="82" width="50" height="10" rx="2"/></g><circle cx="42" cy="46" r="7" fill="#f9c80e"/><path d="M42 54v18m-7-11h14" stroke="#f9c80e" stroke-width="3.5" stroke-linecap="round"/><rect x="132" y="42" width="34" height="22" rx="4" fill="#4cc79b"/></svg>`,
-  humo_escape:`<svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="100" rx="10" fill="var(--card)"/><rect x="18" y="42" width="66" height="28" rx="6" fill="#5f6b66"/><rect x="30" y="30" width="36" height="16" rx="4" fill="#9aa8a2"/><circle cx="32" cy="70" r="8" fill="#1c2321"/><circle cx="70" cy="70" r="8" fill="#1c2321"/><rect x="84" y="58" width="12" height="5" fill="#1c2321"/><circle cx="110" cy="56" r="10" fill="#2d3835" opacity="0.85"/><circle cx="128" cy="48" r="13" fill="#1c2321" opacity="0.75"/><circle cx="149" cy="42" r="15" fill="#1c2321" opacity="0.6"/></svg>`,
-  remolque_3500:`<svg viewBox="0 0 190 100" xmlns="http://www.w3.org/2000/svg"><rect width="190" height="100" rx="10" fill="var(--card)"/><rect x="16" y="40" width="64" height="26" rx="6" fill="#0b6b4f"/><rect x="28" y="28" width="36" height="14" rx="4" fill="#4cc79b"/><circle cx="32" cy="68" r="8" fill="#1c2321"/><circle cx="66" cy="68" r="8" fill="#1c2321"/><line x1="80" y1="60" x2="96" y2="60" stroke="#5f6b66" stroke-width="4"/><rect x="96" y="36" width="76" height="30" rx="4" fill="#9aa8a2"/><circle cx="134" cy="68" r="8" fill="#1c2321"/><text x="134" y="55" text-anchor="middle" fill="#1c2321" font-family="system-ui,sans-serif" font-size="10" font-weight="700">? kg</text></svg>`,
-  altura_max:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="52" fill="#fff" stroke="#c62828" stroke-width="10"/><polygon points="52,15 68,15 60,27" fill="#1c2321"/><polygon points="52,105 68,105 60,93" fill="#1c2321"/><text x="60" y="68" text-anchor="middle" fill="#1c2321" font-family="system-ui,sans-serif" font-weight="800" font-size="26">4,2 m</text></svg>`,
-  angostamiento:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><polygon points="60,6 114,60 60,114 6,60" fill="#f9c80e" stroke="#111" stroke-width="4" stroke-linejoin="round"/><polygon points="60,13 107,60 60,107 13,60" fill="none" stroke="#111" stroke-width="2"/><path d="M40 88 V66 L48 54 V32 M80 88 V66 L72 54 V32" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-  testigo_aceite:`<svg viewBox="0 0 140 90" xmlns="http://www.w3.org/2000/svg"><rect width="140" height="90" rx="10" fill="#1c2321"/><path d="M28 52h12l8-10h34l18 14-6 10H38l-10-14z" fill="none" stroke="#ff5252" stroke-width="4" stroke-linejoin="round"/><path d="M56 36h18M65 36v6" stroke="#ff5252" stroke-width="4" stroke-linecap="round"/><path d="M104 60c0 4 4 8 0 12-4-4 0-8 0-12z" fill="#ff5252"/></svg>`,
-  testigo_bateria:`<svg viewBox="0 0 140 90" xmlns="http://www.w3.org/2000/svg"><rect width="140" height="90" rx="10" fill="#1c2321"/><rect x="34" y="28" width="72" height="42" rx="4" fill="none" stroke="#ff5252" stroke-width="4"/><rect x="44" y="21" width="12" height="7" fill="#ff5252"/><rect x="84" y="21" width="12" height="7" fill="#ff5252"/><text x="50" y="55" fill="#ff5252" font-family="system-ui,sans-serif" font-weight="800" font-size="18">-</text><text x="82" y="56" fill="#ff5252" font-family="system-ui,sans-serif" font-weight="800" font-size="18">+</text></svg>`,
-  vision_tunel:`<svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="100" rx="10" fill="#3a4440"/><path d="M25 85 L90 15 L155 85 Z" fill="#4cc79b" opacity="0.25"/><path d="M68 85 L90 15 L112 85 Z" fill="#f9c80e" opacity="0.55"/><circle cx="90" cy="84" r="6" fill="#fff"/><text x="90" y="72" text-anchor="middle" fill="#1c2321" font-family="system-ui,sans-serif" font-size="9" font-weight="700">130 km/h</text></svg>`,
-  senales_peligro_vs_reg:`<svg viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="100" rx="10" fill="var(--card)"/><circle cx="46" cy="50" r="32" fill="#fff" stroke="#c62828" stroke-width="7"/><text x="46" y="56" text-anchor="middle" fill="#1c2321" font-family="system-ui,sans-serif" font-weight="800" font-size="18">50</text><polygon points="116,16 150,50 116,84 82,50" fill="#f9c80e" stroke="#111" stroke-width="3"/><text x="116" y="57" text-anchor="middle" fill="#111" font-family="system-ui,sans-serif" font-weight="800" font-size="22">!</text></svg>`,
-  senal_preferencia_ciclista:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="100" height="100" rx="10" fill="#fff" stroke="#111" stroke-width="4"/><circle cx="38" cy="76" r="12" fill="none" stroke="#111" stroke-width="4"/><circle cx="76" cy="76" r="12" fill="none" stroke="#111" stroke-width="4"/><path d="M38 76 L54 52 H72 L76 76 M54 52 L48 42 H58" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M88 32 V70 M80 42 L88 30 L96 42" fill="none" stroke="#c62828" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-  estacionamiento_pendiente:`<svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="100" rx="10" fill="var(--card)"/><path d="M15 25 L165 75" stroke="#6c757d" stroke-width="6"/><g transform="translate(80,47) rotate(18.5)"><rect x="-24" y="-14" width="48" height="16" rx="4" fill="#1976d2"/><circle cx="-14" cy="4" r="5" fill="#111"/><circle cx="14" cy="4" r="5" fill="#111"/><line x1="12" y1="6" x2="22" y2="10" stroke="#c62828" stroke-width="3"/></g><text x="90" y="90" text-anchor="middle" fill="var(--tx)" font-family="system-ui,sans-serif" font-size="10" font-weight="700">Bajada ↘ (calle con solera)</text></svg>`,
-  luces_niebla_vs_altas:`<svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="100" rx="10" fill="#1c2321"/><rect x="16" y="48" width="32" height="18" rx="4" fill="#4cc79b"/><path d="M48 53 L145 25 L145 65 Z" fill="#ff5252" opacity="0.28"/><path d="M48 61 L145 68 L145 84 Z" fill="#f9c80e" opacity="0.55"/><text x="115" y="38" fill="#ff8a80" font-family="system-ui,sans-serif" font-size="9" font-weight="700">Haz alto</text><text x="115" y="80" fill="#ffe082" font-family="system-ui,sans-serif" font-size="9" font-weight="700">Haz bajo</text></svg>`,
-  cruce_ferroviario:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><polygon points="60,6 114,60 60,114 6,60" fill="#f9c80e" stroke="#111" stroke-width="4" stroke-linejoin="round"/><line x1="36" y1="36" x2="84" y2="84" stroke="#111" stroke-width="9" stroke-linecap="round"/><line x1="84" y1="36" x2="36" y2="84" stroke="#111" stroke-width="9" stroke-linecap="round"/></svg>`,
-  desgaste_neumatico:`<svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="100" rx="10" fill="var(--card)"/><rect x="20" y="25" width="40" height="44" rx="6" fill="#2c3532"/><rect x="33" y="25" width="14" height="44" fill="#ff5252" opacity="0.7"/><text x="40" y="84" text-anchor="middle" fill="var(--tx)" font-family="system-ui,sans-serif" font-size="9" font-weight="700">A: Centro</text><rect x="70" y="25" width="40" height="44" rx="6" fill="#2c3532"/><rect x="70" y="25" width="10" height="44" fill="#f9c80e" opacity="0.75"/><rect x="100" y="25" width="10" height="44" fill="#f9c80e" opacity="0.75"/><text x="90" y="84" text-anchor="middle" fill="var(--tx)" font-family="system-ui,sans-serif" font-size="9" font-weight="700">B: Bordes</text><rect x="120" y="25" width="40" height="44" rx="6" fill="#2c3532"/><line x1="128" y1="25" x2="128" y2="69" stroke="#4cc79b" stroke-width="3"/><line x1="140" y1="25" x2="140" y2="69" stroke="#4cc79b" stroke-width="3"/><line x1="152" y1="25" x2="152" y2="69" stroke="#4cc79b" stroke-width="3"/><text x="140" y="84" text-anchor="middle" fill="var(--tx)" font-family="system-ui,sans-serif" font-size="9" font-weight="700">C: Parejo</text></svg>`,
-  senal_transitoria_obras:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><polygon points="60,6 114,60 60,114 6,60" fill="#ff7043" stroke="#111" stroke-width="4" stroke-linejoin="round"/><polygon points="60,13 107,60 60,107 13,60" fill="none" stroke="#111" stroke-width="2"/><circle cx="62" cy="36" r="6" fill="#111"/><path d="M56 44 L48 64 L54 84 M62 46 L72 60 L66 84 M48 54 L76 68" stroke="#111" stroke-width="5" stroke-linecap="round" fill="none"/><polygon points="36,84 52,84 44,72" fill="#111"/></svg>`,
-  cinturon_embarazada:`<svg viewBox="0 0 160 100" xmlns="http://www.w3.org/2000/svg"><rect width="160" height="100" rx="10" fill="var(--card)"/><circle cx="80" cy="22" r="10" fill="#6c757d"/><path d="M68 34 Q96 42 94 64 Q92 76 68 78 L64 36 Z" fill="#90a4ae"/><path d="M68 34 L86 70" stroke="#2e7d32" stroke-width="5" stroke-linecap="round"/><path d="M62 72 Q80 80 96 72" stroke="#2e7d32" stroke-width="5" stroke-linecap="round" fill="none"/><text x="80" y="93" text-anchor="middle" fill="var(--tx)" font-family="system-ui,sans-serif" font-size="9" font-weight="700">Posición del cinturón</text></svg>`,
-  fin_pista_derecha:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="100" height="100" rx="10" fill="#ff7043" stroke="#111" stroke-width="4"/><line x1="42" y1="26" x2="42" y2="94" stroke="#111" stroke-width="6" stroke-linecap="round"/><path d="M76 94 V64 L62 46 V28" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><line x1="58" y1="26" x2="58" y2="94" stroke="#111" stroke-width="2" stroke-dasharray="6,6"/></svg>`,
-  rotonda_salidas:`<svg viewBox="0 0 140 120" xmlns="http://www.w3.org/2000/svg"><rect width="140" height="120" rx="10" fill="var(--card)"/><circle cx="70" cy="60" r="36" fill="none" stroke="#6c757d" stroke-width="18"/><circle cx="70" cy="60" r="16" fill="#4cc79b" opacity="0.35"/><path d="M70 105 V92" stroke="#1976d2" stroke-width="5"/><path d="M88 85 A30 30 0 0 0 98 60 H118" fill="none" stroke="#1976d2" stroke-width="3.5" stroke-dasharray="4,3"/><path d="M52 82 A22 22 0 1 1 88 38" fill="none" stroke="#c62828" stroke-width="3.5"/><text x="70" y="16" text-anchor="middle" fill="var(--tx)" font-family="system-ui,sans-serif" font-size="9" font-weight="700">Rotonda de dos pistas</text></svg>`,
-  adelantar_vs_sobrepasar:`<svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="100" rx="10" fill="#2c3532"/><line x1="90" y1="8" x2="90" y2="92" stroke="#f9c80e" stroke-width="3" stroke-dasharray="8,6"/><rect x="108" y="54" width="22" height="34" rx="4" fill="#90a4ae"/><path d="M119 52 C119 36, 66 36, 66 20" fill="none" stroke="#4cc79b" stroke-width="3.5"/><polygon points="66,12 60,22 72,22" fill="#4cc79b"/><text x="45" y="88" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-size="9" font-weight="700">Maniobra cruzando el eje</text></svg>`,
-  control_luces_pared:`<svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="100" rx="10" fill="#1c2321"/><rect x="148" y="18" width="12" height="64" fill="#cfd8dc"/><rect x="22" y="54" width="38" height="18" rx="4" fill="#4cc79b"/><line x1="60" y1="60" x2="148" y2="60" stroke="#90a4ae" stroke-width="1.5" stroke-dasharray="4,3"/><polygon points="60,60 148,63 148,78 60,66" fill="#f9c80e" opacity="0.6"/><text x="95" y="34" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-size="9" font-weight="700">Control de luces frente a pared</text></svg>`,
-  paso_vertice:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="50" fill="#1976d2" stroke="#fff" stroke-width="4"/><polygon points="60,34 72,72 48,72" fill="#fff"/><path d="M52 72 L34 92 M68 72 L86 92" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M54 56 L36 86 M66 56 L84 86" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg>`,
-  testigo_refrigerante:`<svg viewBox="0 0 140 90" xmlns="http://www.w3.org/2000/svg"><rect width="140" height="90" rx="10" fill="#1c2321"/><path d="M70 22 V52" stroke="#ff5252" stroke-width="5" stroke-linecap="round"/><circle cx="70" cy="56" r="7" fill="#ff5252"/><path d="M70 28 H84 M70 37 H84 M70 46 H84" stroke="#ff5252" stroke-width="3" stroke-linecap="round"/><path d="M36 68 Q48 62 58 68 T82 68 T104 68" fill="none" stroke="#ff5252" stroke-width="3" stroke-linecap="round"/></svg>`,
-  testigo_freno_mano:`<svg viewBox="0 0 140 90" xmlns="http://www.w3.org/2000/svg"><rect width="140" height="90" rx="10" fill="#1c2321"/><circle cx="70" cy="45" r="22" fill="none" stroke="#ff5252" stroke-width="4"/><path d="M40 28 A28 28 0 0 0 40 62 M100 28 A28 28 0 0 1 100 62" fill="none" stroke="#ff5252" stroke-width="4" stroke-linecap="round"/><text x="70" y="54" text-anchor="middle" fill="#ff5252" font-family="system-ui,sans-serif" font-weight="800" font-size="24">!</text></svg>`,
-  testigo_abs:`<svg viewBox="0 0 140 90" xmlns="http://www.w3.org/2000/svg"><rect width="140" height="90" rx="10" fill="#1c2321"/><circle cx="70" cy="45" r="22" fill="none" stroke="#f9c80e" stroke-width="3.5"/><path d="M40 28 A28 28 0 0 0 40 62 M100 28 A28 28 0 0 1 100 62" fill="none" stroke="#f9c80e" stroke-width="3.5" stroke-linecap="round"/><text x="70" y="50" text-anchor="middle" fill="#f9c80e" font-family="system-ui,sans-serif" font-weight="800" font-size="13">ABS</text></svg>`,
-  senal_no_adelantar:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="50" fill="#fff" stroke="#c62828" stroke-width="10"/><rect x="33" y="45" width="20" height="30" rx="4" fill="#c62828"/><rect x="36" y="49" width="14" height="8" fill="#fff"/><rect x="67" y="45" width="20" height="30" rx="4" fill="#111"/><rect x="70" y="49" width="14" height="8" fill="#fff"/></svg>`,
-  senal_zona_escuela:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><polygon points="60,8 112,60 60,112 8,60" fill="#f9c80e" stroke="#111" stroke-width="4" stroke-linejoin="round"/><circle cx="48" cy="40" r="6" fill="#111"/><path d="M48 47 V68 L40 84 M48 68 L54 84 M40 56 L58 54" stroke="#111" stroke-width="4.5" stroke-linecap="round" fill="none"/><circle cx="73" cy="46" r="5" fill="#111"/><path d="M73 52 V69 L67 84 M73 69 L79 84 M65 58 L79 58" stroke="#111" stroke-width="4" stroke-linecap="round" fill="none"/></svg>`,
-  distancia_3_segundos:`<svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="100" rx="10" fill="#2c3532"/><rect x="18" y="48" width="38" height="18" rx="4" fill="#4cc79b"/><rect x="122" y="48" width="38" height="18" rx="4" fill="#90a4ae"/><line x1="58" y1="57" x2="120" y2="57" stroke="#f9c80e" stroke-width="2.5" stroke-dasharray="4,3"/><circle cx="110" cy="24" r="9" fill="#4cc79b"/><rect x="108" y="33" width="4" height="13" fill="#8d6e63"/><text x="89" y="84" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-size="10" font-weight="700">Punto fijo de referencia</text></svg>`,
-  punto_ciego_espejos:`<svg viewBox="0 0 180 100" xmlns="http://www.w3.org/2000/svg"><rect width="180" height="100" rx="10" fill="var(--card)"/><rect x="76" y="24" width="28" height="52" rx="6" fill="#1976d2"/><path d="M84 76 L62 96 H118 L96 76 Z" fill="#4cc79b" opacity="0.35"/><path d="M76 46 L26 84 L48 92 L76 66 Z" fill="#ff5252" opacity="0.45"/><path d="M104 46 L154 84 L132 92 L104 66 Z" fill="#ff5252" opacity="0.45"/><text x="90" y="15" text-anchor="middle" fill="var(--tx)" font-family="system-ui,sans-serif" font-size="9" font-weight="700">¿Qué indican las zonas rojas?</text></svg>`,
-  senal_no_estacionar_ni_detenerse:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="50" fill="#1976d2" stroke="#c62828" stroke-width="10"/><line x1="28" y1="28" x2="92" y2="92" stroke="#c62828" stroke-width="10"/><line x1="92" y1="28" x2="28" y2="92" stroke="#c62828" stroke-width="10"/></svg>`,
-  no_entrar:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="52" fill="#c62828" stroke="#fff" stroke-width="4"/><rect x="20" y="50" width="80" height="20" rx="3" fill="#fff"/></svg>`,
-  vel_50:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="52" fill="#fff" stroke="#c62828" stroke-width="10"/><text x="60" y="73" text-anchor="middle" fill="#1c2321" font-family="system-ui,sans-serif" font-weight="800" font-size="40">50</text></svg>`,
-  no_virar_der:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="52" fill="#fff" stroke="#c62828" stroke-width="10"/><path d="M44 84 V54 Q44 42 56 42 H76 M68 33 L79 42 L68 51" fill="none" stroke="#111" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><line x1="25" y1="25" x2="95" y2="95" stroke="#c62828" stroke-width="9"/></svg>`,
-  no_virar_u:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="52" fill="#fff" stroke="#c62828" stroke-width="10"/><path d="M44 82 V48 A16 16 0 0 1 76 48 V74 M67 66 L76 77 L85 66" fill="none" stroke="#111" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round"/><line x1="25" y1="25" x2="95" y2="95" stroke="#c62828" stroke-width="9"/></svg>`,
-  no_camiones:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="52" fill="#fff" stroke="#c62828" stroke-width="10"/><rect x="28" y="46" width="38" height="24" rx="2" fill="#111"/><path d="M68 52 H84 L90 60 V70 H68 Z" fill="#111"/><circle cx="40" cy="73" r="5" fill="#111"/><circle cx="78" cy="73" r="5" fill="#111"/><line x1="25" y1="25" x2="95" y2="95" stroke="#c62828" stroke-width="9"/></svg>`,
-  no_bocina:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="52" fill="#fff" stroke="#c62828" stroke-width="10"/><path d="M36 55 H48 L68 42 V78 L48 65 H36 Z" fill="#111"/><path d="M76 50 Q84 60 76 70" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/><line x1="25" y1="25" x2="95" y2="95" stroke="#c62828" stroke-width="9"/></svg>`,
-  estacionamiento_e:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="100" height="100" rx="12" fill="#1565c0" stroke="#fff" stroke-width="4"/><text x="60" y="82" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-weight="800" font-size="64">E</text></svg>`,
-  hospital_h:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="100" height="100" rx="12" fill="#1565c0" stroke="#fff" stroke-width="4"/><text x="60" y="82" text-anchor="middle" fill="#fff" font-family="system-ui,sans-serif" font-weight="800" font-size="64">H</text></svg>`,
-  resbaladizo:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><polygon points="60,6 114,60 60,114 6,60" fill="#f9c80e" stroke="#111" stroke-width="4" stroke-linejoin="round"/><rect x="44" y="34" width="32" height="18" rx="4" fill="#111"/><circle cx="50" cy="54" r="4" fill="#111"/><circle cx="70" cy="54" r="4" fill="#111"/><path d="M46 62 Q36 74 52 84 Q60 90 48 96 M70 62 Q82 74 66 84 Q58 90 72 96" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/></svg>`,
-  animales:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><polygon points="60,6 114,60 60,114 6,60" fill="#f9c80e" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M36 76 V56 L46 50 H72 L80 42 L86 44 L82 54 V76 M44 76 V62 M74 76 V62 M78 38 L84 32 M86 38 L92 34" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><rect x="44" y="48" width="30" height="14" rx="4" fill="#111"/></svg>`,
-  doble_sentido:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><polygon points="60,6 114,60 60,114 6,60" fill="#f9c80e" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M45 80 V40 M37 49 L45 38 L53 49 M75 40 V80 M67 71 L75 82 L83 71" fill="none" stroke="#111" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-  pendiente_10:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><polygon points="60,6 114,60 60,114 6,60" fill="#f9c80e" stroke="#111" stroke-width="4" stroke-linejoin="round"/><polygon points="28,78 92,78 92,50" fill="#111"/><text x="58" y="48" text-anchor="middle" fill="#111" font-family="system-ui,sans-serif" font-weight="800" font-size="16">10%</text></svg>`,
-  resalto:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><polygon points="60,6 114,60 60,114 6,60" fill="#f9c80e" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M26 72 H44 Q60 44 76 72 H94" fill="none" stroke="#111" stroke-width="7" stroke-linecap="round"/></svg>`,
-  ciclistas:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><polygon points="60,6 114,60 60,114 6,60" fill="#f9c80e" stroke="#111" stroke-width="4" stroke-linejoin="round"/><circle cx="42" cy="70" r="11" fill="none" stroke="#111" stroke-width="4"/><circle cx="78" cy="70" r="11" fill="none" stroke="#111" stroke-width="4"/><path d="M42 70 L56 50 H72 L78 70 M56 50 L50 42 H60" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-  curvas_sucesivas:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><polygon points="60,6 114,60 60,114 6,60" fill="#f9c80e" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M48 86 C48 72 72 68 72 56 C72 44 48 42 48 30 M40 38 L48 28 L56 38" fill="none" stroke="#111" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-  avion:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><polygon points="60,6 114,60 60,114 6,60" fill="#f9c80e" stroke="#111" stroke-width="4" stroke-linejoin="round"/><path d="M60 28 L66 48 L92 60 L92 66 L66 60 L66 78 L76 86 V90 L60 86 L44 90 V86 L54 78 V60 L28 66 V60 L54 48 Z" fill="#111"/></svg>`,
-  flecha_ob_der:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="52" fill="#1565c0" stroke="#fff" stroke-width="4"/><path d="M34 60 H84 M70 46 L86 60 L70 74" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
-  peso_max:`<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg"><circle cx="60" cy="60" r="52" fill="#fff" stroke="#c62828" stroke-width="10"/><text x="60" y="69" text-anchor="middle" fill="#1c2321" font-family="system-ui,sans-serif" font-weight="800" font-size="30">10 t</text></svg>`
-};
 
 // Diagramas anotados con referencia pedagógica (se muestran tras responder o en el repaso)
 const SVG_EXP={
@@ -1374,8 +1146,6 @@ const $=s=>document.querySelector(s);
 const app=$('#app');
 let S=null;
 
-const lsGet=(k,def='')=>{try{return localStorage.getItem(k)??def}catch(e){return def}};
-const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const lsJson=(k,def)=>{try{const v=lsGet(k,'');return v?JSON.parse(v):def}catch(e){return def}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
@@ -1655,7 +1425,6 @@ function toggleTheme(){
 }
 
 const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
-const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 function mk(id,p){
   const d=D[id];
   return{id,t:d[0],q:d[1],o:sh(d[2].map((x,k)=>({x,k}))),a:0,e:d[3],p,s:d[5]||null};
@@ -2420,44 +2189,7 @@ document.addEventListener('keydown',ev=>{
   }
 });
 
-const ADSENSE_CONFIG={
-  client:'ca-pub-6710495423890962',
-  slots:{
-    home:'',   // ID del bloque de anuncio para la pantalla de inicio
-    result:''  // ID del bloque de anuncio para la pantalla de resultados
-  }
-};
-let adSenseScriptLoaded=false;
-function ensureAdSenseScript(){
-  if(adSenseScriptLoaded||!ADSENSE_CONFIG.client||!navigator.onLine) return;
-  if(document.querySelector('script[src*="pagead2.googlesyndication.com"]')){adSenseScriptLoaded=true;return;}
-  adSenseScriptLoaded=true;
-  const s=document.createElement('script');
-  s.async=true;
-  s.crossOrigin='anonymous';
-  s.src=`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(ADSENSE_CONFIG.client)}`;
-  document.head.appendChild(s);
-}
-function adSlotHtml(name){
-  const slot=ADSENSE_CONFIG.slots[name];
-  if(!ADSENSE_CONFIG.client||!slot||!navigator.onLine) return '';
-  return `<div class="ad-wrap" aria-label="Publicidad"><ins class="adsbygoogle" style="display:block;width:100%" data-ad-client="${ADSENSE_CONFIG.client}" data-ad-slot="${slot}" data-ad-format="auto" data-full-width-responsive="true"></ins></div>`;
-}
-function initAds(){
-  if(!ADSENSE_CONFIG.client||!navigator.onLine) return;
-  ensureAdSenseScript();
-  document.querySelectorAll('#app ins.adsbygoogle:not([data-ad-init])').forEach(el=>{
-    el.setAttribute('data-ad-init','1');
-    try{(window.adsbygoogle=window.adsbygoogle||[]).push({});}catch(_){}
-  });
-}
-
 draw();
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./sw.js').catch(() => {});
-  });
-}
 </script>
 </body>
 </html>

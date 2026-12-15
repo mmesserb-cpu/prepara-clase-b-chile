@@ -225,6 +225,11 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--ac);outline-off
 .brand-logo{width:46px;height:46px;border-radius:12px;flex:0 0 auto;display:block}
 .free-banner{display:flex;align-items:center;flex-wrap:wrap;gap:8px;background:var(--ac);color:var(--on);border-radius:14px;padding:11px 14px;font-size:14px;font-weight:600;margin:12px 0 6px;box-shadow:0 2px 10px rgba(11,107,79,.16)}
 .free-pill{background:var(--on);color:var(--ac);font-weight:800;font-size:12px;letter-spacing:.04em;padding:3px 9px;border-radius:999px;text-transform:uppercase;white-space:nowrap}
+.lic-nav{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 6px}
+.lic-tab{display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:1px solid var(--bd);background:var(--card);color:var(--tx);font-size:13px;font-weight:600;text-decoration:none}
+.lic-tab:hover{border-color:var(--ac)}
+.lic-tab.on{background:var(--ac-soft);border-color:var(--ac);color:var(--ac)}
+.lic-tab.soon{opacity:.65;cursor:default}
 </style>
 </head>
 <body>
@@ -2099,6 +2104,11 @@ function draw(scroll=true){
         </div>
       </div>
       <div class="free-banner"><span class="free-pill">100% GRATIS</span><span>Sin suscripciones ni pagos ocultos · Acceso total</span></div>
+      <nav class="lic-nav" aria-label="Cambiar tipo de licencia">
+        <span class="lic-tab on">🚗 Clase B (Auto)</span>
+        <a class="lic-tab" href="./clase-c.html">🏍️ Clase C (Moto)</a>
+        <span class="lic-tab soon" title="Próximamente">🚛 Profesionales A (Pronto)</span>
+      </nav>
 
       ${u?`
         <div class="card">
@@ -2222,6 +2232,7 @@ function draw(scroll=true){
       <footer class="site-footer">
         <div>Material de estudio no oficial redactado a partir del <em>Libro para la Conducción en Chile</em> (CONASET); no corresponde a las preguntas reservadas oficiales.</div>
         <div class="footer-links">
+          <a href="./clase-c.html">Simulador Clase C (Motos)</a>
           <a href="./consejos-aprobar-clase-b.html">Consejos para aprobar la Clase B</a>
           <a href="./requisitos-licencia-clase-b.html">Requisitos licencia Clase B</a>
           <a href="./privacidad.html">Política de privacidad y cookies</a>

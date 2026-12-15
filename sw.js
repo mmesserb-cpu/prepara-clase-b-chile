@@ -1,4 +1,4 @@
-const CACHE_NAME = 'prepara-clase-b-v20';
+const CACHE_NAME = 'prepara-clase-b-v21';
 const ASSETS = [
   './',
   './index.html',
@@ -9,6 +9,9 @@ const ASSETS = [
   './shared.js',
   './consejos-aprobar-clase-b.html',
   './requisitos-licencia-clase-b.html',
+  './guia-licencia-clase-c.html',
+  './guia-licencia-clase-a.html',
+  './guia-licencia-clase-d.html',
   './privacidad.html',
   './manifest.webmanifest',
   './logo.png',

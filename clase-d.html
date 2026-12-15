@@ -68,7 +68,7 @@
      crossorigin="anonymous"></script>
 <link rel="stylesheet" href="./styles.css">
 </head>
-<body>
+<body data-lic="d">
 <div id="app">
   <main>
     <h1>Simulador Licencia Clase D (Maquinaria Automotriz) · Chile</h1>
@@ -484,8 +484,9 @@ function draw(scroll=true){
         <div class="brand">
           <img class="brand-logo" src="./logo.png" alt="Logo Saca la Licencia">
           <div>
-            <h1>Clase D · Maquinaria Automotriz</h1>
-            <p class="mu sm" style="margin:2px 0 0"><strong>100% gratis · Sin suscripciones.</strong> ${D.length} preguntas basadas en CONASET y Ley de Tránsito.</p>
+            <span class="lic-badge">🚜 Licencia especial</span>
+            <h1>Licencia Clase D · Maquinaria</h1>
+            <p class="mu sm" style="margin:2px 0 0"><strong>100% gratis · Sin suscripciones.</strong> ${D.length} preguntas basadas en CONASET.</p>
           </div>
         </div>
         <button class="icon-btn" onclick="toggleTheme()" aria-label="Cambiar tema">${themeLabel()}</button>
@@ -498,17 +499,8 @@ function draw(scroll=true){
         <span class="lic-tab on">🚜 Clase D (Maquinaria)</span>
       </nav>
 
-      <div class="card">
-        <b>Tu avance en Clase D</b>
-        <div class="stat-grid">
-          <div class="stat-box"><div class="stat-val">${(st.seen||[]).length}/${D.length}</div><div class="stat-lbl">Vistas</div></div>
-          <div class="stat-box"><div class="stat-val">${st.exams?st.best+'/12':'—'}</div><div class="stat-lbl">Mejor simulacro</div></div>
-          <div class="stat-box"><div class="stat-val">${st.exams||0}</div><div class="stat-lbl">Simulacros</div></div>
-        </div>
-      </div>
-
-      <div class="card">
-        <b>Simulacro oficial CONASET · Licencia Clase D</b>
+      <div class="card card-exam">
+        <b>Simulacro oficial CONASET · Clase D</b>
         <p class="mu sm" style="margin:4px 0 8px">12 preguntas (5 Conducta Vial + 7 Legales/Operación) y 12 minutos. Apruebas con al menos <strong>9 de 12 puntos</strong> (máximo 3 errores).</p>
         <div class="exam-grid">
           <button class="big" style="margin:0" onclick="start('exam-d')">🚜 Iniciar Simulacro Oficial Clase D · 12 preg.</button>

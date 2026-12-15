@@ -68,7 +68,7 @@
      crossorigin="anonymous"></script>
 <link rel="stylesheet" href="./styles.css">
 </head>
-<body>
+<body data-lic="a">
 <div id="app">
   <main>
     <h1>Simulador Licencias Profesionales Clase A (A1–A5) · Chile</h1>
@@ -680,8 +680,9 @@ function draw(scroll=true){
         <div class="brand">
           <img class="brand-logo" src="./logo.png" alt="Logo Saca la Licencia">
           <div>
-            <h1>Clase A · Profesionales (A1–A5)</h1>
-            <p class="mu sm" style="margin:2px 0 0"><strong>100% gratis · Sin suscripciones.</strong> ${D.length} preguntas basadas en CONASET y Ley de Tránsito.</p>
+            <span class="lic-badge">🚛 Licencias profesionales</span>
+            <h1>Licencias Clase A · A1 a A5</h1>
+            <p class="mu sm" style="margin:2px 0 0"><strong>100% gratis · Sin suscripciones.</strong> ${D.length} preguntas basadas en CONASET.</p>
           </div>
         </div>
         <button class="icon-btn" onclick="toggleTheme()" aria-label="Cambiar tema">${themeLabel()}</button>
@@ -694,17 +695,8 @@ function draw(scroll=true){
         <a class="lic-tab" href="./clase-d.html">🚜 Clase D (Maquinaria)</a>
       </nav>
 
-      <div class="card">
-        <b>Tu avance en Clase A</b>
-        <div class="stat-grid">
-          <div class="stat-box"><div class="stat-val">${(st.seen||[]).length}/${D.length}</div><div class="stat-lbl">Vistas</div></div>
-          <div class="stat-box"><div class="stat-val">${st.exams?st.best+'/20':'—'}</div><div class="stat-lbl">Mejor simulacro</div></div>
-          <div class="stat-box"><div class="stat-val">${st.exams||0}</div><div class="stat-lbl">Simulacros</div></div>
-        </div>
-      </div>
-
-      <div class="card">
-        <b>Simulacro oficial CONASET · Licencias Profesionales</b>
+      <div class="card card-exam">
+        <b>Simulacro oficial CONASET · Clase A</b>
         <p class="mu sm" style="margin:4px 0 8px">20 preguntas (1 punto cada una) y 35 minutos. Apruebas con al menos <strong>17 de 20 puntos</strong> (máximo 3 errores).</p>
         <div class="exam-grid">
           <button class="big" style="margin:0" onclick="start('exam-pass')">🚌 Simulacro Pasajeros (A1, A2, A3) · 20 preg.</button>

@@ -76,7 +76,7 @@
      crossorigin="anonymous"></script>
 <link rel="stylesheet" href="./styles.css">
 </head>
-<body>
+<body data-lic="b">
 <div id="app">
   <main>
     <h1>Saca la Licencia · Examen Teórico Licencia de Conducir Clase B Chile</h1>
@@ -1883,16 +1883,12 @@ function draw(scroll=true){
         <div class="brand">
           <img class="brand-logo" src="./logo.png" alt="Logo Saca la Licencia">
           <div>
-            <h1>Prepara tu Clase B</h1>
+            <span class="lic-badge">🚗 Licencia no profesional</span>
+            <h1>Licencia Clase B · Automóvil</h1>
             <p class="mu sm" style="margin:2px 0 0"><strong>100% gratis · Sin suscripciones.</strong> ${D.length} preguntas basadas en CONASET.</p>
           </div>
         </div>
-        <div class="hdr-actions">
-          ${u
-            ?`<button class="icon-btn" onclick="openAccount()">👤 ${esc(u.name)}</button>`
-            :`<button class="icon-btn" onclick="openAuth()">Invitado · Registrarme</button>`}
-          <button class="icon-btn" onclick="toggleTheme()" aria-label="Cambiar tema">${themeLabel()}</button>
-        </div>
+        <button class="icon-btn" onclick="toggleTheme()" aria-label="Cambiar tema">${themeLabel()}</button>
       </div>
       <div class="free-banner"><span class="free-pill">100% GRATIS</span><span>Sin suscripciones ni pagos ocultos · Acceso total</span></div>
       <nav class="lic-nav" aria-label="Cambiar tipo de licencia">
@@ -1902,68 +1898,8 @@ function draw(scroll=true){
         <a class="lic-tab" href="./clase-d.html">🚜 Clase D (Maquinaria)</a>
       </nav>
 
-      ${u?`
-        <div class="card">
-          <div class="row-actions" style="margin-top:0">
-            <b>Tu progreso</b>
-            <span class="mu sm">${Math.round(((u.seen||[]).length/D.length)*100)}% del banco visto</span>
-          </div>
-          <div class="stat-grid">
-            <div class="stat-box"><div class="stat-val">${(u.seen||[]).length}</div><div class="stat-lbl">Vistas</div></div>
-            <div class="stat-box"><div class="stat-val">${u.examsCount?u.bestExam+'/38':'—'}</div><div class="stat-lbl">Mejor simulacro</div></div>
-            <div class="stat-box"><div class="stat-val">${ws.totalTot?acc+'%':'—'}</div><div class="stat-lbl">Precisión</div></div>
-          </div>
-          ${recentHist.length?`
-            <div style="margin-top:10px;padding-top:10px;border-top:1px solid var(--bd)">
-              <div class="row-actions" style="margin-top:0">
-                <span class="xs mu"><b>Últimos simulacros</b> (meta: ≥33 pts)</span>
-                ${streak>=3
-                  ?`<span class="ok-pill">🔥 ${streak} aprobados seguidos</span>`
-                  :`<span class="xs mu">Racha aprobada: <b>${streak}/3</b></span>`}
-              </div>
-              <div class="hist-bars" aria-label="Evolución de puntajes en simulacros">
-                ${recentHist.map(h=>{
-                  const pct=Math.max(12,Math.round((h.pts/h.tot)*100));
-                  return `<div class="hist-bar" title="${h.date}: ${h.pts}/${h.tot}"><i style="height:${pct}%;background:${h.pass?'var(--ok)':'var(--bad)'}"></i><span>${h.pts}</span></div>`;
-                }).join('')}
-              </div>
-            </div>`:''}
-        </div>
-        <div class="card" style="${(ws.missedCount||weakList.length)?'border-color:var(--ac)':''}">
-          <div class="row-actions" style="margin-top:0">
-            <b>Puntos débiles</b>
-            ${ws.missedCount?`<span class="warn-pill">${ws.missedCount} ${ws.missedCount===1?'error activo':'errores activos'}</span>`:''}
-          </div>
-          ${ws.totalTot===0?`
-            <p class="mu sm" style="margin:6px 0 0">Completa tu primera práctica o simulacro para detectar automáticamente los temas que más te cuestan.</p>
-          `:`
-            ${weakList.length?`
-              <p class="mu sm" style="margin:6px 0 8px">Temas con menor porcentaje de acierto:</p>
-              ${weakList.map(w=>{
-                const col=w.pct<65?'var(--bad)':(w.pct<80?'var(--ac)':'var(--ok)');
-                return`<div class="weak-row">
-                  <span class="weak-name">${w.t} <span class="mu sm">(${w.ok}/${w.tot})</span></span>
-                  <div class="weak-bar"><i style="width:${w.pct}%;background:${col}"></i></div>
-                  <span class="weak-pct" style="color:${col}">${w.pct}%</span>
-                </div>`;
-              }).join('')}
-            `:`<p class="pass sm" style="margin:6px 0 8px;font-weight:600">¡Excelente! Llevas sobre 85% en todos los temas que has practicado.</p>`}
-            <button class="big" style="margin:10px 0 0" onclick="start('weak')">Entrenar puntos débiles (20 preguntas)</button>
-            ${ws.missedCount?`<button class="sec" onclick="start('missed')">${ws.missedCount===1?'Repasar mi único error activo':`Repasar solo mis ${ws.missedCount} errores`}</button>`:''}
-          `}
-        </div>`:`
-        <div class="card card-compact">
-          <div class="row-actions" style="margin-top:0">
-            <div style="flex:1;min-width:200px">
-              <b>Modo invitado</b>
-              <p class="mu sm" style="margin:2px 0 0">Tu progreso no se guarda. Crea un perfil local en 5 segundos para guardar avance y puntos débiles.</p>
-            </div>
-            <button class="icon-btn" style="border-color:var(--ac);color:var(--ac);font-weight:600" onclick="openAuth()">Registrarme</button>
-          </div>
-        </div>`}
-
-      <div class="card">
-        <b>Simulacro oficial CONASET</b>
+      <div class="card card-exam">
+        <b>Simulacro oficial CONASET · Clase B</b>
         <p class="mu sm" style="margin:4px 0 8px">35 preguntas balanceadas en los 12 temas, 38 puntos en total (3 de doble puntaje en alcohol, velocidad y seguridad) y 45 minutos. Apruebas con 33 puntos.</p>
         <label class="chk-lbl">
           <input type="checkbox" ${prefs.realisticExam?'checked':''} onchange="setPref('realisticExam',this.checked)">

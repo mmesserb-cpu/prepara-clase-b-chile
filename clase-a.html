@@ -72,7 +72,7 @@
 <div id="app">
   <main>
     <h1>Simulador Licencias Profesionales Clase A (A1–A5) · Chile</h1>
-    <div class="free-banner"><span class="free-pill">100% GRATIS</span><span>${ht?'San abònman ni pèman kache · Aksè total':'Sin suscripciones ni pagos ocultos · Acceso total'}</span></div>
+    <div class="free-banner"><span class="free-pill">100% GRATIS</span><span>Sin suscripciones ni pagos ocultos · Acceso total</span></div>
     <p>Practica gratis para aprobar el examen teórico profesional de licencias A1, A2, A3, A4 y A5 en Chile basado en el <em>Libro para la Conducción Profesional</em> de CONASET y la Ley de Tránsito.</p>
     <footer class="site-footer">
       <div>Material de estudio no oficial redactado a partir del <em>Libro para la Conducción Profesional</em> (CONASET) y normativa vigente.</div>
@@ -667,7 +667,7 @@ function score(){
 }
 function requestExit(){
   if(!S||S.done){home();return;}
-  if(confirm('¿Salir de esta sesión y volver al inicio?')) home();
+  if(confirm(isHt()?'Soti nan sesyon sa a epi retounen nan akèy la?':'¿Salir de esta sesión y volver al inicio?')) home();
 }
 
 
@@ -715,7 +715,7 @@ function draw(scroll=true){
         </div>
         <div class="hdr-actions">${langBtnHtml()}<button class="icon-btn" onclick="toggleTheme()" aria-label="Cambiar tema">${themeLabel()}</button></div>
       </div>
-      <div class="free-banner"><span class="free-pill">100% GRATIS</span><span>Sin suscripciones ni pagos ocultos · Acceso total</span></div>
+      <div class="free-banner"><span class="free-pill">100% GRATIS</span><span>${ht?'San abònman ni pèman kache · Aksè total':'Sin suscripciones ni pagos ocultos · Acceso total'}</span></div>
       <nav class="lic-nav" aria-label="Cambiar tipo de licencia">
         <a class="lic-tab" href="./">${ht?'🏠 Akèy':'🏠 Inicio'}</a>
         <a class="lic-tab" href="./clase-b.html">${ht?'🚗 Klas B (Machin)':'🚗 Clase B (Auto)'}</a>
@@ -752,24 +752,24 @@ function draw(scroll=true){
       <button class="sec" onclick="start('practice')">${ht?`Pratik melanje (${prefs.practiceSize===0?D.length:prefs.practiceSize} kesyon)`:`Práctica mezclada (${prefs.practiceSize===0?D.length:prefs.practiceSize} preguntas)`}</button>
       ${adSlotHtml('home')}
       <section class="card guide-card" aria-label="Guía de licencias profesionales Clase A en Chile">
-        <h2 style="margin:0 0 6px">Guía rápida: Licencias Profesionales en Chile (A1–A5)</h2>
-        <p class="mu sm" style="margin:0 0 4px">Para postular a una licencia Clase A debes tener al menos <strong>20 años</strong>, <strong>2 años de antigüedad con Clase B</strong> y aprobar curso en una Escuela de Conductores Profesionales autorizada.</p>
+        <h2 style="margin:0 0 6px">${ht?'Gid rapid: Lisans Pwofesyonèl nan Chili (A1–A5)':'Guía rápida: Licencias Profesionales en Chile (A1–A5)'}</h2>
+        <p class="mu sm" style="margin:0 0 4px">${ht?'Pou aplike pou yon lisans Klas A, ou dwe gen omwen <strong>20 lane</strong>, <strong>2 lane eksperyans ak Klas B</strong> epi pase yon kou nan yon Lekòl Chofè Pwofesyonèl ki otorize.':'Para postular a una licencia Clase A debes tener al menos <strong>20 años</strong>, <strong>2 años de antigüedad con Clase B</strong> y aprobar curso en una Escuela de Conductores Profesionales autorizada.'}</p>
         <details>
-          <summary>¿Qué habilita cada clase (A1, A2, A3, A4 y A5)?</summary>
-          <p><strong>A1:</strong> taxis. <strong>A2:</strong> taxis, ambulancias y transporte de pasajeros de hasta 17 asientos. <strong>A3:</strong> todo transporte de pasajeros sin límite de asientos y transporte escolar. <strong>A4:</strong> carga simple sobre 3.500 kg. <strong>A5:</strong> carga simple o articulada (remolque/semirremolque) sobre 3.500 kg.</p>
+          <summary>${ht?'Kisa chak klas pèmèt kondui (A1, A2, A3, A4 ak A5)?':'¿Qué habilita cada clase (A1, A2, A3, A4 y A5)?'}</summary>
+          <p>${ht?'<strong>A1:</strong> taksi. <strong>A2:</strong> taksi, anbilans ak transpò pasaje jiska 17 chèz. <strong>A3:</strong> tout transpò pasaje san limit chèz ak transpò lekòl. <strong>A4:</strong> kamyon senp plis pase 3.500 kg. <strong>A5:</strong> kamyon senp oswa atikile plis pase 3.500 kg.':'<strong>A1:</strong> taxis. <strong>A2:</strong> taxis, ambulancias y transporte de pasajeros de hasta 17 asientos. <strong>A3:</strong> todo transporte de pasajeros sin límite de asientos y transporte escolar. <strong>A4:</strong> carga simple sobre 3.500 kg. <strong>A5:</strong> carga simple o articulada (remolque/semirremolque) sobre 3.500 kg.'}</p>
         </details>
         <details>
-          <summary>¿Cómo se aprueba el examen teórico profesional?</summary>
-          <p>Son <strong>20 preguntas</strong> sobre normativa profesional, jornada, mecánica pesada, seguridad vial y especialidad (pasajeros o carga). Necesitas al menos <strong>17 respuestas correctas</strong>.</p>
+          <summary>${ht?'Kijan ou pase egzamen teyorik pwofesyonèl la?':'¿Cómo se aprueba el examen teórico profesional?'}</summary>
+          <p>${ht?'Li gen <strong>20 kesyon</strong> sou lwa pwofesyonèl, orè travay, mekanik lou, sekirite ak espesyalite (pasaje oswa machandiz). Ou bezwen omwen <strong>17 bon repons</strong>.':'Son <strong>20 preguntas</strong> sobre normativa profesional, jornada, mecánica pesada, seguridad vial y especialidad (pasajeros o carga). Necesitas al menos <strong>17 respuestas correctas</strong>.'}</p>
         </details>
       </section>
       <footer class="site-footer">
-        <div>Material de estudio no oficial redactado a partir del <em>Libro para la Conducción Profesional</em> (CONASET), Ley de Tránsito y normativa laboral vigente.</div>
+        <div>${ht?'Materyèl etid ki pa ofisyèl ki redije apati <em>Liv pou Kondwi Pwofesyonèl</em> (CONASET) ak lwa ki an vigè.':'Material de estudio no oficial redactado a partir del <em>Libro para la Conducción Profesional</em> (CONASET), Ley de Tránsito y normativa laboral vigente.'}</div>
         <div class="footer-links">
           <a href="./clase-b.html">Simulador Clase B (Auto)</a>
           <a href="./clase-c.html">Simulador Clase C (Moto)</a>
           <a href="./clase-d.html">Simulador Clase D (Maquinaria)</a>
-          <a href="./guia-licencia-clase-a.html">Guía y requisitos Clase A</a>
+          <a href="./guia-licencia-clase-a.html">${ht?'Gid ak kondisyon Klas A':'Guía y requisitos Clase A'}</a>
           <a href="./privacidad.html">Política de privacidad y cookies</a>
         </div>
       </footer>`;
@@ -818,7 +818,7 @@ function draw(scroll=true){
       <button class="sec" onclick="home()">${ht?'Retounen nan akèy':'Volver al inicio'} · Clase A</button>
       ${adSlotHtml('result')}
       <footer class="site-footer">
-        <div class="footer-links"><a href="./clase-b.html">Ir a Clase B</a><a href="./clase-c.html">Ir a Clase C</a><a href="./clase-d.html">Ir a Clase D</a><a href="./privacidad.html">Política de privacidad</a></div>
+        <div class="footer-links"><a href="./clase-b.html">${ht?'Ale nan Klas B':'Ir a Clase B'}</a><a href="./clase-c.html">${ht?'Ale nan Klas C':'Ir a Clase C'}</a><a href="./clase-d.html">${ht?'Ale nan Klas D':'Ir a Clase D'}</a><a href="./privacidad.html">${ht?'Konfidansyalite':'Política de privacidad'}</a></div>
       </footer>`;
     initAds();
     return;
@@ -833,12 +833,12 @@ function draw(scroll=true){
     <div class="top">
       <button class="link" onclick="requestExit()">${ht?'Soti':'Salir'}</button>
       <span>${S.i+1} / ${n}</span>
-      <span>${ex?`<span class="clk-pill ${S.left<=300?'warn':''}">⏱ <b id="clk">${fmt(S.left)}</b></span>`:'Clase A · Profesional'}</span>
+      <span>${ex?`<span class="clk-pill ${S.left<=300?'warn':''}">⏱ <b id="clk">${fmt(S.left)}</b></span>`:(ht?'Klas A · Pwofesyonèl':'Clase A · Profesional')}</span>
     </div>
     <div class="bar"><i style="width:${pct}%"></i></div>
     ${ex?`
       <details class="card" style="padding:10px 14px;margin:8px 0 10px">
-        <summary style="cursor:pointer;font-size:13px;font-weight:600">Mapa del simulacro (${answeredCnt}/${n})</summary>
+        <summary style="cursor:pointer;font-size:13px;font-weight:600">${ht?'Kat similasyon an':'Mapa del simulacro'} (${answeredCnt}/${n})</summary>
         <div class="qmap">
           ${S.qs.map((_,idx)=>`<button type="button" class="qnum ${idx===S.i?'cur':(S.ans[idx]!==undefined?'ans':'')} ${S.flags[idx]?'flg':''}" onclick="jump(${idx})">${idx+1}</button>`).join('')}
         </div>
@@ -866,8 +866,8 @@ function draw(scroll=true){
     </div>
     ${S.confirmEnd?`
       <div class="fb bad">
-        <b>Revisa antes de entregar el simulacro</b>
-        <p class="sm" style="margin:4px 0 8px">Tienes preguntas sin responder o marcadas como dudosas.</p>
+        <b>${ht?'Tcheke anvan ou remèt similasyon an':'Revisa antes de entregar el simulacro'}</b>
+        <p class="sm" style="margin:4px 0 8px">${ht?'Ou gen kesyon san repons oswa ki make kòm gen dout.':'Tienes preguntas sin responder o marcadas como dudosas.'}</p>
         <button class="nx" onclick="finish()">Terminar igual</button>
       </div>`:''}`;
 }

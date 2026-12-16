@@ -1,4 +1,4 @@
-const CACHE_NAME = 'prepara-clase-b-v25';
+const CACHE_NAME = 'prepara-clase-b-v26';
 const ASSETS = [
   './',
   './index.html',

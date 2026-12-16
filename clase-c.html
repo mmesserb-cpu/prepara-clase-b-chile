@@ -72,7 +72,7 @@
 <div id="app">
   <main>
     <h1>Simulador Licencia Clase C (Motocicletas) · Chile</h1>
-    <div class="free-banner"><span class="free-pill">100% GRATIS</span><span>${ht?'San abònman ni pèman kache · Aksè total':'Sin suscripciones ni pagos ocultos · Acceso total'}</span></div>
+    <div class="free-banner"><span class="free-pill">100% GRATIS</span><span>Sin suscripciones ni pagos ocultos · Acceso total</span></div>
     <p>Practica gratis para aprobar el examen teórico municipal de licencia Clase C en Chile basado en el <em>Libro para la Conducción de Motocicletas</em> de CONASET.</p>
     <footer class="site-footer">
       <div>Material de estudio no oficial redactado a partir del <em>Libro para la Conducción de Motocicletas</em> (CONASET).</div>
@@ -733,7 +733,7 @@ function score(){
 }
 function requestExit(){
   if(!S||S.done){home();return;}
-  if(confirm('¿Salir de esta sesión y volver al inicio?')) home();
+  if(confirm(isHt()?'Soti nan sesyon sa a epi retounen nan akèy la?':'¿Salir de esta sesión y volver al inicio?')) home();
 }
 
 
@@ -781,7 +781,7 @@ function draw(scroll=true){
         </div>
         <div class="hdr-actions">${langBtnHtml()}<button class="icon-btn" onclick="toggleTheme()" aria-label="Cambiar tema">${themeLabel()}</button></div>
       </div>
-      <div class="free-banner"><span class="free-pill">100% GRATIS</span><span>Sin suscripciones ni pagos ocultos · Acceso total</span></div>
+      <div class="free-banner"><span class="free-pill">100% GRATIS</span><span>${ht?'San abònman ni pèman kache · Aksè total':'Sin suscripciones ni pagos ocultos · Acceso total'}</span></div>
       <nav class="lic-nav" aria-label="Cambiar tipo de licencia">
         <a class="lic-tab" href="./">${ht?'🏠 Akèy':'🏠 Inicio'}</a>
         <a class="lic-tab" href="./clase-b.html">${ht?'🚗 Klas B (Machin)':'🚗 Clase B (Auto)'}</a>
@@ -833,7 +833,7 @@ function draw(scroll=true){
         <div>Material de estudio no oficial redactado a partir del <em>Libro para la Conducción de Motocicletas</em> (CONASET).</div>
         <div class="footer-links">
           <a href="./clase-b.html">Simulador Clase B (Auto)</a>
-          <a href="./guia-licencia-clase-c.html">Guía y requisitos Clase C</a>
+          <a href="./guia-licencia-clase-c.html">${ht?'Gid ak kondisyon Klas C':'Guía y requisitos Clase C'}</a>
           <a href="./clase-a.html">Simulador Profesionales A</a>
           <a href="./clase-d.html">Simulador Clase D (Maquinaria)</a>
           <a href="./privacidad.html">Política de privacidad y cookies</a>
@@ -884,7 +884,7 @@ function draw(scroll=true){
       <button class="sec" onclick="home()">${ht?'Retounen nan akèy':'Volver al inicio'} · Clase C</button>
       ${adSlotHtml('result')}
       <footer class="site-footer">
-        <div class="footer-links"><a href="./clase-b.html">Ir a Clase B</a><a href="./privacidad.html">Política de privacidad</a></div>
+        <div class="footer-links"><a href="./clase-b.html">${ht?'Ale nan Klas B':'Ir a Clase B'}</a><a href="./privacidad.html">${ht?'Konfidansyalite':'Política de privacidad'}</a></div>
       </footer>`;
     initAds();
     return;
@@ -900,12 +900,12 @@ function draw(scroll=true){
     <div class="top">
       <button class="link" onclick="requestExit()">${ht?'Soti':'Salir'}</button>
       <span>${S.i+1} / ${n}</span>
-      <span>${ex?`<span class="clk-pill ${S.left<=300?'warn':''}">⏱ <b id="clk">${fmt(S.left)}</b></span>`:'Clase C · Moto'}</span>
+      <span>${ex?`<span class="clk-pill ${S.left<=300?'warn':''}">⏱ <b id="clk">${fmt(S.left)}</b></span>`:(ht?'Klas C · Moto':'Clase C · Moto')}</span>
     </div>
     <div class="bar"><i style="width:${pct}%"></i></div>
     ${ex?`
       <details class="card" style="padding:10px 14px;margin:8px 0 10px">
-        <summary style="cursor:pointer;font-size:13px;font-weight:600">Mapa del simulacro (${answeredCnt}/${n})</summary>
+        <summary style="cursor:pointer;font-size:13px;font-weight:600">${ht?'Kat similasyon an':'Mapa del simulacro'} (${answeredCnt}/${n})</summary>
         <div class="qmap">
           ${S.qs.map((_,idx)=>`<button type="button" class="qnum ${idx===S.i?'cur':(S.ans[idx]!==undefined?'ans':'')} ${S.flags[idx]?'flg':''}" onclick="jump(${idx})">${idx+1}</button>`).join('')}
         </div>
@@ -933,8 +933,8 @@ function draw(scroll=true){
     </div>
     ${S.confirmEnd?`
       <div class="fb bad">
-        <b>Revisa antes de entregar el simulacro</b>
-        <p class="sm" style="margin:4px 0 8px">Tienes preguntas sin responder o marcadas como dudosas.</p>
+        <b>${ht?'Tcheke anvan ou remèt similasyon an':'Revisa antes de entregar el simulacro'}</b>
+        <p class="sm" style="margin:4px 0 8px">${ht?'Ou gen kesyon san repons oswa ki make kòm gen dout.':'Tienes preguntas sin responder o marcadas como dudosas.'}</p>
         <button class="nx" onclick="finish()">Terminar igual</button>
       </div>`:''}`;
 }

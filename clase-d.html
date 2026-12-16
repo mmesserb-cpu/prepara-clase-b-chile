@@ -72,7 +72,7 @@
 <div id="app">
   <main>
     <h1>Simulador Licencia Clase D (Maquinaria Automotriz) · Chile</h1>
-    <div class="free-banner"><span class="free-pill">100% GRATIS</span><span>${ht?'San abònman ni pèman kache · Aksè total':'Sin suscripciones ni pagos ocultos · Acceso total'}</span></div>
+    <div class="free-banner"><span class="free-pill">100% GRATIS</span><span>Sin suscripciones ni pagos ocultos · Acceso total</span></div>
     <p>Practica gratis para aprobar el examen teórico de licencia especial Clase D (tractores, grúas horquilla, retroexcavadoras, palas mecánicas y maquinaria automotriz) en Chile.</p>
     <footer class="site-footer">
       <div>Material de estudio no oficial redactado a partir de normativa CONASET y Ley de Tránsito vigente.</div>
@@ -471,7 +471,7 @@ function score(){
 }
 function requestExit(){
   if(!S||S.done){home();return;}
-  if(confirm('¿Salir de esta sesión y volver al inicio?')) home();
+  if(confirm(isHt()?'Soti nan sesyon sa a epi retounen nan akèy la?':'¿Salir de esta sesión y volver al inicio?')) home();
 }
 
 
@@ -519,7 +519,7 @@ function draw(scroll=true){
         </div>
         <div class="hdr-actions">${langBtnHtml()}<button class="icon-btn" onclick="toggleTheme()" aria-label="Cambiar tema">${themeLabel()}</button></div>
       </div>
-      <div class="free-banner"><span class="free-pill">100% GRATIS</span><span>Sin suscripciones ni pagos ocultos · Acceso total</span></div>
+      <div class="free-banner"><span class="free-pill">100% GRATIS</span><span>${ht?'San abònman ni pèman kache · Aksè total':'Sin suscripciones ni pagos ocultos · Acceso total'}</span></div>
       <nav class="lic-nav" aria-label="Cambiar tipo de licencia">
         <a class="lic-tab" href="./">${ht?'🏠 Akèy':'🏠 Inicio'}</a>
         <a class="lic-tab" href="./clase-b.html">${ht?'🚗 Klas B (Machin)':'🚗 Clase B (Auto)'}</a>
@@ -554,8 +554,8 @@ function draw(scroll=true){
       <button class="sec" onclick="start('practice')">${ht?`Pratik melanje (${prefs.practiceSize===0?D.length:prefs.practiceSize} kesyon)`:`Práctica mezclada (${prefs.practiceSize===0?D.length:prefs.practiceSize} preguntas)`}</button>
       ${adSlotHtml('home')}
       <section class="card guide-card" aria-label="Guía de licencia Clase D en Chile">
-        <h2 style="margin:0 0 6px">Guía rápida: Licencia Clase D en Chile</h2>
-        <p class="mu sm" style="margin:0 0 4px">La licencia especial <strong>Clase D</strong> habilita para operar maquinaria automotriz: tractores, retroexcavadoras, cargadores frontales, grúas horquilla, aplanadoras y similares. Exige <strong>18 años</strong> y saber leer y escribir.</p>
+        <h2 style="margin:0 0 6px">${ht?'Gid rapid: Lisans Klas D nan Chili':'Guía rápida: Licencia Clase D en Chile'}</h2>
+        <p class="mu sm" style="margin:0 0 4px">${ht?'Lisans espesyal <strong>Klas D</strong> la pèmèt kondui machin lou: traktè, retroekskavatè, charyo elevatè, woulo konpaktè ak menm jan yo. Li mande <strong>18 lane</strong> epi konn li ak ekri.':'La licencia especial <strong>Clase D</strong> habilita para operar maquinaria automotriz: tractores, retroexcavadoras, cargadores frontales, grúas horquilla, aplanadoras y similares. Exige <strong>18 años</strong> y saber leer y escribir.'}</p>
         <details>
           <summary>¿Cómo es el examen teórico municipal Clase D?</summary>
           <p>Consta de <strong>12 preguntas</strong> (5 de conducta vial y 7 de conocimientos legales y reglamentarios) con un tiempo máximo de <strong>12 minutos</strong>. Se aprueba con <strong>9 respuestas correctas</strong>.</p>
@@ -571,7 +571,7 @@ function draw(scroll=true){
           <a href="./clase-b.html">Simulador Clase B (Auto)</a>
           <a href="./clase-c.html">Simulador Clase C (Moto)</a>
           <a href="./clase-a.html">Simulador Profesionales A</a>
-          <a href="./guia-licencia-clase-d.html">Guía y requisitos Clase D</a>
+          <a href="./guia-licencia-clase-d.html">${ht?'Gid ak kondisyon Klas D':'Guía y requisitos Clase D'}</a>
           <a href="./privacidad.html">Política de privacidad y cookies</a>
         </div>
       </footer>`;
@@ -620,7 +620,7 @@ function draw(scroll=true){
       <button class="sec" onclick="home()">${ht?'Retounen nan akèy':'Volver al inicio'} · Clase D</button>
       ${adSlotHtml('result')}
       <footer class="site-footer">
-        <div class="footer-links"><a href="./clase-b.html">Ir a Clase B</a><a href="./clase-c.html">Ir a Clase C</a><a href="./clase-a.html">Ir a Clase A</a><a href="./privacidad.html">Política de privacidad</a></div>
+        <div class="footer-links"><a href="./clase-b.html">${ht?'Ale nan Klas B':'Ir a Clase B'}</a><a href="./clase-c.html">${ht?'Ale nan Klas C':'Ir a Clase C'}</a><a href="./clase-a.html">${ht?'Ale nan Klas A':'Ir a Clase A'}</a><a href="./privacidad.html">${ht?'Konfidansyalite':'Política de privacidad'}</a></div>
       </footer>`;
     initAds();
     return;

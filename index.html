@@ -111,94 +111,165 @@
         <p class="mu sm" style="margin:2px 0 0">Prepárate gratis para tu examen teórico en Chile.</p>
       </div>
     </div>
-    <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Cambiar tema">🌙 Oscuro</button>
+    <div class="hdr-actions">
+      <button class="icon-btn" id="langBtn" onclick="toggleLang()" aria-label="Cambiar idioma">🇭🇹 Kreyòl</button>
+      <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" aria-label="Cambiar tema">🌙 Oscuro</button>
+    </div>
   </div>
 
   <div class="free-banner">
-    <span class="free-pill">100% GRATIS</span>
-    <span>Sin registro, sin suscripciones ni pagos ocultos</span>
+    <span class="free-pill" data-i18n="freePill">100% GRATIS</span>
+    <span data-i18n="freeTxt">Sin registro, sin suscripciones ni pagos ocultos</span>
   </div>
 
-  <h2 style="margin-top:16px">Elige tu licencia para practicar</h2>
+  <h2 style="margin-top:16px" data-i18n="chooseTitle">Elige tu licencia para practicar</h2>
   <div class="lic-grid">
     <a class="lic-card" href="./clase-b.html" style="--lic-c:#0b6b4f">
-      <strong>🚗 Clase B · Automóvil</strong>
-      <span class="meta">1.004 preguntas · 35 preg. / 45 min</span>
-      <span class="go">Practicar gratis →</span>
+      <strong data-i18n="licBTitle">🚗 Clase B · Automóvil</strong>
+      <span class="meta" data-i18n="licBMeta">1.004 preguntas · 35 preg. / 45 min</span>
+      <span class="go" data-i18n="goBtn">Practicar gratis →</span>
     </a>
     <a class="lic-card" href="./clase-c.html" style="--lic-c:#1565c0">
-      <strong>🏍️ Clase C · Motocicleta</strong>
-      <span class="meta">483 preguntas · 35 preg. / 45 min</span>
-      <span class="go">Practicar gratis →</span>
+      <strong data-i18n="licCTitle">🏍️ Clase C · Motocicleta</strong>
+      <span class="meta" data-i18n="licCMeta">483 preguntas · 35 preg. / 45 min</span>
+      <span class="go" data-i18n="goBtn">Practicar gratis →</span>
     </a>
     <a class="lic-card" href="./clase-a.html" style="--lic-c:#4338ca">
-      <strong>🚛 Clase A · Profesionales</strong>
-      <span class="meta">426 preguntas · A1 a A5 · 20 preg. / 35 min</span>
-      <span class="go">Practicar gratis →</span>
+      <strong data-i18n="licATitle">🚛 Clase A · Profesionales</strong>
+      <span class="meta" data-i18n="licAMeta">426 preguntas · A1 a A5 · 20 preg. / 35 min</span>
+      <span class="go" data-i18n="goBtn">Practicar gratis →</span>
     </a>
     <a class="lic-card" href="./clase-d.html" style="--lic-c:#b45309">
-      <strong>🚜 Clase D · Maquinaria</strong>
-      <span class="meta">260 preguntas · 12 preg. / 12 min</span>
-      <span class="go">Practicar gratis →</span>
+      <strong data-i18n="licDTitle">🚜 Clase D · Maquinaria</strong>
+      <span class="meta" data-i18n="licDMeta">260 preguntas · 12 preg. / 12 min</span>
+      <span class="go" data-i18n="goBtn">Practicar gratis →</span>
     </a>
   </div>
 
   <section class="card" aria-label="Beneficios del simulador">
-    <h2 style="margin:0 0 6px">¿Por qué estudiar aquí?</h2>
+    <h2 style="margin:0 0 6px" data-i18n="benTitle">¿Por qué estudiar aquí?</h2>
     <ul class="ben-list">
-      <li><span class="ben-ic">✓</span><div><strong>100% gratuito y sin cuenta:</strong> entras y practicas al instante, sin cobros ocultos ni límites de intentos.</div></li>
-      <li><span class="ben-ic">✓</span><div><strong>Actualizado a 2026:</strong> incluye normativa vigente en Chile (Ley Jacinta, Grabado de Patentes, Ley No Chat y Ley Emilia).</div></li>
-      <li><span class="ben-ic">✓</span><div><strong>Simulacro real CONASET:</strong> cronómetro real, preguntas de doble puntaje donde aplica y explicación inmediata al practicar por tema.</div></li>
-      <li><span class="ben-ic">✓</span><div><strong>Señales visuales y modo offline:</strong> diagramas SVG nítidos y soporte PWA para estudiar desde el celular incluso sin internet.</div></li>
+      <li><span class="ben-ic">✓</span><div data-i18n-html="ben1"><strong>100% gratuito y sin cuenta:</strong> entras y practicas al instante, sin cobros ocultos ni límites de intentos.</div></li>
+      <li><span class="ben-ic">✓</span><div data-i18n-html="ben2"><strong>Actualizado a 2026:</strong> incluye normativa vigente en Chile (Ley Jacinta, Grabado de Patentes, Ley No Chat y Ley Emilia).</div></li>
+      <li><span class="ben-ic">✓</span><div data-i18n-html="ben3"><strong>Simulacro real CONASET:</strong> cronómetro real, preguntas de doble puntaje donde aplica y explicación inmediata al practicar por tema.</div></li>
+      <li><span class="ben-ic">✓</span><div data-i18n-html="ben4"><strong>Señales visuales y modo offline:</strong> diagramas SVG nítidos y soporte PWA para estudiar desde el celular incluso sin internet.</div></li>
     </ul>
   </section>
 
   <section class="card guide-card" aria-label="Preguntas frecuentes">
-    <h2 style="margin:0 0 6px">Preguntas frecuentes</h2>
+    <h2 style="margin:0 0 6px" data-i18n="faqTitle">Preguntas frecuentes</h2>
     <details>
-      <summary>¿El simulador es realmente 100% gratis?</summary>
-      <p>Sí. Todos los simulacros, bancos de preguntas, explicaciones y guías son gratuitos para siempre. No pedimos tarjeta ni registro.</p>
+      <summary data-i18n="faq1Q">¿El simulador es realmente 100% gratis?</summary>
+      <p data-i18n="faq1A">Sí. Todos los simulacros, bancos de preguntas, explicaciones y guías son gratuitos para siempre. No pedimos tarjeta ni registro.</p>
     </details>
     <details>
-      <summary>¿Cuántas preguntas y puntaje necesito para aprobar?</summary>
-      <p><strong>Clase B y C:</strong> 35 preguntas (38 pts máx.), apruebas con 33 en 45 min. <strong>Clase A (A1–A5):</strong> 20 preguntas, apruebas con 17 en 35 min. <strong>Clase D:</strong> 12 preguntas, apruebas con 9 en 12 min.</p>
+      <summary data-i18n="faq2Q">¿Cuántas preguntas y puntaje necesito para aprobar?</summary>
+      <p data-i18n-html="faq2A"><strong>Clase B y C:</strong> 35 preguntas (38 pts máx.), apruebas con 33 en 45 min. <strong>Clase A (A1–A5):</strong> 20 preguntas, apruebas con 17 en 35 min. <strong>Clase D:</strong> 12 preguntas, apruebas con 9 en 12 min.</p>
     </details>
     <details>
-      <summary>¿Las preguntas están actualizadas a la ley vigente?</summary>
-      <p>Sí. Se basan en los manuales oficiales de CONASET y la Ley de Tránsito chilena vigente, incorporando cambios recientes como la Ley Jacinta y el Grabado de Patentes.</p>
+      <summary data-i18n="faq3Q">¿Las preguntas están actualizadas a la ley vigente?</summary>
+      <p data-i18n="faq3A">Sí. Se basan en los manuales oficiales de CONASET y la Ley de Tránsito chilena vigente, incorporando cambios recientes como la Ley Jacinta y el Grabado de Patentes.</p>
     </details>
     <details>
-      <summary>¿Puedo usarlo desde el celular sin internet?</summary>
-      <p>Sí. Una vez cargado, puedes instalarlo en tu pantalla de inicio y seguir practicando incluso sin conexión.</p>
+      <summary data-i18n="faq4Q">¿Puedo usarlo desde el celular sin internet?</summary>
+      <p data-i18n="faq4A">Sí. Una vez cargado, puedes instalarlo en tu pantalla de inicio y seguir practicando incluso sin conexión.</p>
     </details>
   </section>
 
   <section class="card" aria-label="Guías de requisitos y consejos">
-    <h2 style="margin:0 0 4px">Guías y requisitos municipales</h2>
-    <p class="mu sm" style="margin:0">Revisa documentos, edades y consejos antes de ir a la Dirección de Tránsito:</p>
+    <h2 style="margin:0 0 4px" data-i18n="guideTitle">Guías y requisitos municipales</h2>
+    <p class="mu sm" style="margin:0" data-i18n="guideSub">Revisa documentos, edades y consejos antes de ir a la Dirección de Tránsito:</p>
     <div class="guide-links">
-      <a class="guide-pill" href="./requisitos-licencia-clase-b.html">Requisitos Clase B</a>
-      <a class="guide-pill" href="./consejos-aprobar-clase-b.html">Consejos Clase B</a>
-      <a class="guide-pill" href="./guia-licencia-clase-c.html">Guía Clase C</a>
-      <a class="guide-pill" href="./guia-licencia-clase-a.html">Guía Clase A</a>
-      <a class="guide-pill" href="./guia-licencia-clase-d.html">Guía Clase D</a>
+      <a class="guide-pill" href="./requisitos-licencia-clase-b.html" data-i18n="gReqB">Requisitos Clase B</a>
+      <a class="guide-pill" href="./consejos-aprobar-clase-b.html" data-i18n="gConB">Consejos Clase B</a>
+      <a class="guide-pill" href="./guia-licencia-clase-c.html" data-i18n="gC">Guía Clase C</a>
+      <a class="guide-pill" href="./guia-licencia-clase-a.html" data-i18n="gA">Guía Clase A</a>
+      <a class="guide-pill" href="./guia-licencia-clase-d.html" data-i18n="gD">Guía Clase D</a>
     </div>
   </section>
 
   <footer class="site-footer">
-    <div>Material de estudio no oficial redactado a partir de los manuales CONASET y Ley de Tránsito vigente en Chile.</div>
+    <div data-i18n="footNote">Material de estudio no oficial redactado a partir de los manuales CONASET y Ley de Tránsito vigente en Chile.</div>
     <div class="footer-links">
-      <a href="./clase-b.html">Simulador Clase B</a>
-      <a href="./clase-c.html">Simulador Clase C</a>
-      <a href="./clase-a.html">Simulador Clase A</a>
-      <a href="./clase-d.html">Simulador Clase D</a>
-      <a href="./privacidad.html">Política de privacidad y cookies</a>
+      <a href="./clase-b.html" data-i18n="fB">Simulador Clase B</a>
+      <a href="./clase-c.html" data-i18n="fC">Simulador Clase C</a>
+      <a href="./clase-a.html" data-i18n="fA">Simulador Clase A</a>
+      <a href="./clase-d.html" data-i18n="fD">Simulador Clase D</a>
+      <a href="./privacidad.html" data-i18n="fPriv">Política de privacidad y cookies</a>
     </div>
   </footer>
 </main>
 <script src="./shared.js"></script>
 <script>
 const THEME_KEY='clase_b_v1_theme';
+const LANG_KEY='sll_lang';
+const HT_HOME={
+  badge:'🇨🇱 Similatè CONASET',
+  sub:'Prepare w gratis pou egzamen teyorik kondwi nan Chili.',
+  freePill:'100% GRATIS',
+  freeTxt:'San enskripsyon, san abònman ak san pèman kache',
+  chooseTitle:'Chwazi lisans ou pou pratike',
+  licBTitle:'🚗 Klas B · Otomobil (Kreyòl + Espayòl)',
+  licBMeta:'1.004 kesyon · 35 kes. / 45 min',
+  licCTitle:'🏍️ Klas C · Motosiklèt',
+  licCMeta:'483 kesyon · 35 kes. / 45 min',
+  licATitle:'🚛 Klas A · Pwofesyonèl',
+  licAMeta:'426 kesyon · A1 a A5 · 20 kes. / 35 min',
+  licDTitle:'🚜 Klas D · Machin lou',
+  licDMeta:'260 kesyon · 12 kes. / 12 min',
+  goBtn:'Pratike gratis →',
+  benTitle:'Poukisa etidye isit la?',
+  ben1:'<strong>100% gratis ak san kont:</strong> ou antre epi pratike touswit, san frè kache ni limit esè.',
+  ben2:'<strong>Mizajou 2026:</strong> gen ladan l lwa ki an vigè nan Chili yo (Ley Jacinta, Grabado de Patentes, Ley No Chat ak Ley Emilia).',
+  ben3:'<strong>Vrè similasyon CONASET:</strong> revèy reyèl, kesyon ki vo doub pwen kote sa aplike, ak eksplikasyon touswit lè w ap pratike pa tèm.',
+  ben4:'<strong>Siy vizyèl ak mòd offline:</strong> dyagram SVG klè ak sipò PWA pou etidye sou telefòn ou menm san entènèt.',
+  faqTitle:'Kesyon moun poze souvan',
+  faq1Q:'Èske similatè a vrèman 100% gratis?',
+  faq1A:'Wi. Tout similasyon, bank kesyon, eksplikasyon ak gid yo gratis pou tout tan. Nou pa mande kat ni enskripsyon.',
+  faq2Q:'Konbyen kesyon ak pwen mwen bezwen pou m pase?',
+  faq2A:'<strong>Klas B ak C:</strong> 35 kesyon (38 pwen maks.), ou pase ak 33 nan 45 min. <strong>Klas A (A1–A5):</strong> 20 kesyon, ou pase ak 17 nan 35 min. <strong>Klas D:</strong> 12 kesyon, ou pase ak 9 nan 12 min.',
+  faq3Q:'Èske kesyon yo ajou ak lwa ki an vigè a?',
+  faq3A:'Wi. Yo baze sou manyèl ofisyèl CONASET ak Lwa Sikilasyon Chili a, ki gen ladan l dènye chanjman tankou Ley Jacinta ak Grabado de Patentes.',
+  faq4Q:'Èske mwen ka itilize l sou telefòn san entènèt?',
+  faq4A:'Wi. Yon fwa li chaje, ou ka enstale l sou ekran lakay ou epi kontinye pratike menm san koneksyon.',
+  guideTitle:'Gid ak kondisyon minisipal yo',
+  guideSub:'Tcheke dokiman, laj ak konsèy anvan ou ale nan Direksyon Sikilasyon an:',
+  gReqB:'Kondisyon Klas B',
+  gConB:'Konsèy Klas B',
+  gC:'Gid Klas C',
+  gA:'Gid Klas A',
+  gD:'Gid Klas D',
+  footNote:'Materyèl etid ki pa ofisyèl ki redije apati manyèl CONASET ak Lwa Sikilasyon ki an vigè nan Chili.',
+  fB:'Similatè Klas B',
+  fC:'Similatè Klas C',
+  fA:'Similatè Klas A',
+  fD:'Similatè Klas D',
+  fPriv:'Politik konfidansyalite ak bonbon'
+};
+const ES_ORIG={};
+function captureEs(){
+  document.querySelectorAll('[data-i18n]').forEach(el=>ES_ORIG[el.dataset.i18n]=el.textContent);
+  document.querySelectorAll('[data-i18n-html]').forEach(el=>ES_ORIG[el.dataset.i18nHtml]=el.innerHTML);
+  ES_ORIG.badge=document.querySelector('.lic-badge').textContent;
+  ES_ORIG.sub=document.querySelector('.brand p').textContent;
+}
+function applyLang(){
+  const lang=lsGet(LANG_KEY,'es');
+  const ht=lang==='ht';
+  document.documentElement.lang=ht?'ht':'es-CL';
+  document.querySelector('.lic-badge').textContent=ht?HT_HOME.badge:ES_ORIG.badge;
+  document.querySelector('.brand p').textContent=ht?HT_HOME.sub:ES_ORIG.sub;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(HT_HOME[k])el.textContent=ht?HT_HOME[k]:ES_ORIG[k];});
+  document.querySelectorAll('[data-i18n-html]').forEach(el=>{const k=el.dataset.i18nHtml;if(HT_HOME[k])el.innerHTML=ht?HT_HOME[k]:ES_ORIG[k];});
+  const lb=document.getElementById('langBtn');
+  if(lb) lb.textContent=ht?'🇨🇱 Español':'🇭🇹 Kreyòl';
+  updateThemeBtn();
+}
+function toggleLang(){
+  const next=lsGet(LANG_KEY,'es')==='ht'?'es':'ht';
+  lsSet(LANG_KEY,next);
+  applyLang();
+}
 function applyTheme(t){
   if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);
   else document.documentElement.removeAttribute('data-theme');
@@ -206,16 +277,18 @@ function applyTheme(t){
 function updateThemeBtn(){
   const t=lsGet(THEME_KEY,'auto');
   const dark=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches);
+  const ht=lsGet(LANG_KEY,'es')==='ht';
   const btn=document.getElementById('themeBtn');
-  if(btn) btn.textContent=dark?'☀️ Claro':'🌙 Oscuro';
+  if(btn) btn.textContent=dark?(ht?'☀️ Klè':'☀️ Claro'):(ht?'🌙 Fènwa':'🌙 Oscuro');
 }
 function toggleTheme(){
   const cur=lsGet(THEME_KEY,'auto');
   const next=cur==='auto'?(matchMedia('(prefers-color-scheme:dark)').matches?'light':'dark'):(cur==='dark'?'light':'dark');
   lsSet(THEME_KEY,next);applyTheme(next);updateThemeBtn();
 }
+captureEs();
 applyTheme(lsGet(THEME_KEY,'auto'));
-updateThemeBtn();
+applyLang();
 </script>
 </body>
 </html>

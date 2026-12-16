@@ -1737,11 +1737,38 @@ function score(){
   return{ok,tot,pts,need:Math.ceil(tot*33/38)};
 }
 
+const LANG_KEY='sll_lang';
+function isHt(){return lsGet(LANG_KEY,'es')==='ht'&&!!window.CB_HT;}
+function tTopic(t){return(isHt()&&window.CB_HT_TOPICS&&window.CB_HT_TOPICS[t])||t;}
+function qText(q){return(isHt()&&window.CB_HT[q.id])?window.CB_HT[q.id][0]:q.q;}
+function qOpt(q,k){return(isHt()&&window.CB_HT[q.id])?window.CB_HT[q.id][1][k]:D[q.id][2][k];}
+function qExp(q){return(isHt()&&window.CB_HT[q.id])?window.CB_HT[q.id][2]:q.e;}
+function ensureHt(cb){
+  if(window.CB_HT){cb();return;}
+  const s=document.createElement('script');
+  s.src='./clase-b-ht.js';
+  s.onload=cb;
+  s.onerror=()=>alert('Pa kapab chaje lang Kreyòl la. / No se pudo cargar el idioma Kreyòl.');
+  document.head.appendChild(s);
+}
+function toggleLang(){
+  const next=lsGet(LANG_KEY,'es')==='ht'?'es':'ht';
+  lsSet(LANG_KEY,next);
+  document.documentElement.lang=next==='ht'?'ht':'es-CL';
+  if(next==='ht'&&!window.CB_HT){ensureHt(()=>draw(false));}
+  else draw(false);
+}
+function langBtnHtml(){
+  const ht=lsGet(LANG_KEY,'es')==='ht';
+  return `<button class="icon-btn" onclick="toggleLang()" aria-label="Cambiar idioma">${ht?'🇨🇱 Español':'🇭🇹 Kreyòl'}</button>`;
+}
+
 function themeLabel(){
   const cur=document.documentElement.getAttribute('data-theme');
   const prefersDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches;
   const isDark=cur==='dark'||(!cur&&prefersDark);
-  return isDark?'☀️ Claro':'🌙 Oscuro';
+  const ht=lsGet(LANG_KEY,'es')==='ht';
+  return isDark?(ht?'☀️ Klè':'☀️ Claro'):(ht?'🌙 Fènwa':'🌙 Oscuro');
 }
 
 function renderAuth(){
@@ -1878,49 +1905,53 @@ function draw(scroll=true){
     const recentHist=hist.slice(-8);
     const streak=getPassStreak(u);
 
+    const ht=isHt();
     app.innerHTML=`
       <div class="hdr">
         <div class="brand">
           <img class="brand-logo" src="./logo.png" alt="Logo Saca la Licencia">
           <div>
-            <span class="lic-badge">🚗 Licencia no profesional</span>
-            <h1>Licencia Clase B · Automóvil</h1>
-            <p class="mu sm" style="margin:2px 0 0"><strong>100% gratis · Sin suscripciones.</strong> ${D.length} preguntas basadas en CONASET.</p>
+            <span class="lic-badge">${ht?'🚗 Lisans ki pa pwofesyonèl':'🚗 Licencia no profesional'}</span>
+            <h1>${ht?'Lisans Klas B · Otomobil':'Licencia Clase B · Automóvil'}</h1>
+            <p class="mu sm" style="margin:2px 0 0"><strong>${ht?'100% gratis · San abònman.':'100% gratis · Sin suscripciones.'}</strong> ${D.length} ${ht?'kesyon ki baze sou CONASET.':'preguntas basadas en CONASET.'}</p>
           </div>
         </div>
-        <button class="icon-btn" onclick="toggleTheme()" aria-label="Cambiar tema">${themeLabel()}</button>
+        <div class="hdr-actions">
+          ${langBtnHtml()}
+          <button class="icon-btn" onclick="toggleTheme()" aria-label="Cambiar tema">${themeLabel()}</button>
+        </div>
       </div>
-      <div class="free-banner"><span class="free-pill">100% GRATIS</span><span>Sin suscripciones ni pagos ocultos · Acceso total</span></div>
+      <div class="free-banner"><span class="free-pill">100% GRATIS</span><span>${ht?'San abònman ni pèman kache · Aksè total':'Sin suscripciones ni pagos ocultos · Acceso total'}</span></div>
       <nav class="lic-nav" aria-label="Cambiar tipo de licencia">
-        <a class="lic-tab" href="./">🏠 Inicio</a>
-        <span class="lic-tab on">🚗 Clase B (Auto)</span>
-        <a class="lic-tab" href="./clase-c.html">🏍️ Clase C (Moto)</a>
-        <a class="lic-tab" href="./clase-a.html">🚛 Profesionales A</a>
-        <a class="lic-tab" href="./clase-d.html">🚜 Clase D (Maquinaria)</a>
+        <a class="lic-tab" href="./">${ht?'🏠 Akèy':'🏠 Inicio'}</a>
+        <span class="lic-tab on">${ht?'🚗 Klas B (Otomobil)':'🚗 Clase B (Auto)'}</span>
+        <a class="lic-tab" href="./clase-c.html">${ht?'🏍️ Klas C (Moto)':'🏍️ Clase C (Moto)'}</a>
+        <a class="lic-tab" href="./clase-a.html">${ht?'🚛 Pwofesyonèl A':'🚛 Profesionales A'}</a>
+        <a class="lic-tab" href="./clase-d.html">${ht?'🚜 Klas D (Machin)':'🚜 Clase D (Maquinaria)'}</a>
       </nav>
 
       <div class="card card-exam">
-        <b>Simulacro oficial CONASET · Clase B</b>
-        <p class="mu sm" style="margin:4px 0 8px">35 preguntas balanceadas en los 12 temas, 38 puntos en total (3 de doble puntaje en alcohol, velocidad y seguridad) y 45 minutos. Apruebas con 33 puntos.</p>
+        <b>${ht?'Similasyon ofisyèl CONASET · Klas B':'Simulacro oficial CONASET · Clase B'}</b>
+        <p class="mu sm" style="margin:4px 0 8px">${ht?'35 kesyon balanse nan 12 tèm yo, 38 pwen an total (3 ki vo doub sou alkòl, vitès ak sekirite) nan 45 minit. Ou pase ak 33 pwen.':'35 preguntas balanceadas en los 12 temas, 38 puntos en total (3 de doble puntaje en alcohol, velocidad y seguridad) y 45 minutos. Apruebas con 33 puntos.'}</p>
         <label class="chk-lbl">
           <input type="checkbox" ${prefs.realisticExam?'checked':''} onchange="setPref('realisticExam',this.checked)">
-          Modo realista: ocultar aviso «Vale doble» hasta el resultado
+          ${ht?'Mòd reyalis: kache siy «Vo doub» jouk nan rezilta a':'Modo realista: ocultar aviso «Vale doble» hasta el resultado'}
         </label>
-        <button class="big" style="margin:10px 0 0" onclick="start('exam')">Iniciar simulacro oficial (35 preguntas)</button>
-        ${u&&u.lastExam?`<p class="mu xs" style="margin:8px 0 0">Último: <b>${u.lastExam}</b>${u.examsCount?` · Mejor: <b>${u.bestExam}/38</b>`:''}</p>`:''}
+        <button class="big" style="margin:10px 0 0" onclick="start('exam')">${ht?'Kòmanse similasyon ofisyèl (35 kesyon)':'Iniciar simulacro oficial (35 preguntas)'}</button>
+        ${u&&u.lastExam?`<p class="mu xs" style="margin:8px 0 0">${ht?'Dènye':'Último'}: <b>${u.lastExam}</b>${u.examsCount?` · ${ht?'Pi bon':'Mejor'}: <b>${u.bestExam}/38</b>`:''}</p>`:''}
       </div>
 
-      <h2>Practica por tema</h2>
+      <h2>${ht?'Pratike pa tèm':'Practica por tema'}</h2>
       <div class="ctrl-bar">
         <div style="display:flex;align-items:center;gap:6px">
-          <span class="xs mu">Bloque:</span>
+          <span class="xs mu">${ht?'Blòk:':'Bloque:'}</span>
           <div class="seg" role="group" aria-label="Cantidad de preguntas por práctica">
-            ${[10,20,35,0].map(sz=>`<button type="button" class="${prefs.practiceSize===sz?'on':''}" onclick="setPref('practiceSize',${sz})">${sz===0?'Todas':sz}</button>`).join('')}
+            ${[10,20,35,0].map(sz=>`<button type="button" class="${prefs.practiceSize===sz?'on':''}" onclick="setPref('practiceSize',${sz})">${sz===0?(ht?'Tout':'Todas'):sz}</button>`).join('')}
           </div>
         </div>
         <label class="chk-lbl">
           <input type="checkbox" ${prefs.prioritizeUnseen?'checked':''} onchange="setPref('prioritizeUnseen',this.checked)">
-          Priorizar no vistas
+          ${ht?'Bay priyorite sa w poko wè yo':'Priorizar no vistas'}
         </label>
       </div>
       <div class="chips">
@@ -1933,39 +1964,36 @@ function draw(scroll=true){
             const cls=p>=80?'good':(p<65?'low':'mid');
             accBadge=`<span class="acc ${cls}">${p}%</span>`;
           }
-          return`<button class="chip" onclick="start('practice','${t}')">${t} <span class="cnt">(${c})</span>${accBadge}</button>`;
+          return`<button class="chip" onclick="start('practice','${t}')">${tTopic(t)} <span class="cnt">(${c})</span>${accBadge}</button>`;
         }).join('')}
       </div>
-      <button class="sec" onclick="start('practice')">Práctica mezclada (${prefs.practiceSize===0?D.length:prefs.practiceSize} preguntas), con corrección inmediata</button>
+      <button class="sec" onclick="start('practice')">${ht?`Pratik melanje (${prefs.practiceSize===0?D.length:prefs.practiceSize} kesyon), ak koreksyon touswit`:`Práctica mezclada (${prefs.practiceSize===0?D.length:prefs.practiceSize} preguntas), con corrección inmediata`}</button>
       ${adSlotHtml('home')}
       <section class="card guide-card" aria-label="Guía para aprobar la licencia de conducir Clase B en Chile">
-        <h2 style="margin:0 0 6px">Guía para aprobar la licencia de conducir Clase B en Chile</h2>
-        <p class="mu sm" style="margin:0 0 4px">Para aprobar el <strong>examen teórico municipal de licencia de conducir Clase B</strong> debes responder <strong>35 preguntas</strong> basadas en el <em>Libro para la Conducción</em> de CONASET en <strong>45 minutos</strong>. Tres preguntas valen doble (2 puntos), sumando un máximo de <strong>38 puntos</strong>; apruebas con al menos <strong>33 puntos</strong>.</p>
+        <h2 style="margin:0 0 6px">${ht?'Gid pou pase lisans kondwi Klas B nan Chili':'Guía para aprobar la licencia de conducir Clase B en Chile'}</h2>
+        <p class="mu sm" style="margin:0 0 4px">${ht?'Pou pase <strong>egzamen teyorik minisipal Klas B</strong> la, ou dwe reponn <strong>35 kesyon</strong> ki baze sou <em>Liv pou Kondwi</em> CONASET la nan <strong>45 minit</strong>. Twa kesyon vo doub (2 pwen), pou yon maksimòm <strong>38 pwen</strong>; ou pase ak omwen <strong>33 pwen</strong>.':'Para aprobar el <strong>examen teórico municipal de licencia de conducir Clase B</strong> debes responder <strong>35 preguntas</strong> basadas en el <em>Libro para la Conducción</em> de CONASET en <strong>45 minutos</strong>. Tres preguntas valen doble (2 puntos), sumando un máximo de <strong>38 puntos</strong>; apruebas con al menos <strong>33 puntos</strong>.'}</p>
         <details>
-          <summary>¿Qué temas tienen preguntas de doble puntaje para aprobar la Clase B?</summary>
-          <p>Las preguntas sobre <strong>alcohol y drogas</strong>, <strong>velocidad y distancia de frenado</strong>, y <strong>uso de elementos de seguridad</strong> (cinturón, sistemas de retención infantil y celular) valen 2 puntos en el examen oficial.</p>
+          <summary>${ht?'Ki tèm ki gen kesyon ki vo doub pwen pou Klas B?':'¿Qué temas tienen preguntas de doble puntaje para aprobar la Clase B?'}</summary>
+          <p>${ht?'Kesyon sou <strong>alkòl ak dwòg</strong>, <strong>vitès ak distans frenaj</strong>, ak <strong>itilizasyon ekipman sekirite</strong> (sentiròn, chèz timoun ak telefòn) vo 2 pwen nan egzamen ofisyèl la.':'Las preguntas sobre <strong>alcohol y drogas</strong>, <strong>velocidad y distancia de frenado</strong>, y <strong>uso de elementos de seguridad</strong> (cinturón, sistemas de retención infantil y celular) valen 2 puntos en el examen oficial.'}</p>
         </details>
         <details>
-          <summary>¿Qué requisitos necesito para sacar la licencia de conducir Clase B?</summary>
-          <p>En general debes tener 18 años cumplidos (o 17 con autorización notarial y escuela de conductores), cédula de identidad vigente, certificado de estudios (mínimo 8.º básico aprobado) y aprobar el examen teórico, práctico, médico y psicotécnico en tu municipalidad.</p>
+          <summary>${ht?'Ki kondisyon mwen bezwen pou m pran lisans Klas B?':'¿Qué requisitos necesito para sacar la licencia de conducir Clase B?'}</summary>
+          <p>${ht?'An jeneral ou dwe gen 18 lane (oswa 17 ak otorizasyon notarye ak lekòl kondwi), kat idantite valab, sètifika etid (omwen 8yèm ane bazik pase) epi pase egzamen teyorik, pratik, medikal ak sikoteknik nan minisipalite w la.':'En general debes tener 18 años cumplidos (o 17 con autorización notarial y escuela de conductores), cédula de identidad vigente, certificado de estudios (mínimo 8.º básico aprobado) y aprobar el examen teórico, práctico, médico y psicotécnico en tu municipalidad.'}</p>
         </details>
         <details>
-          <summary>¿Realmente es 100% gratis o tiene límite de preguntas?</summary>
-          <p>Es <strong>100% gratis, sin suscripciones ni pagos ocultos</strong>. Tienes acceso completo a las 1.000 preguntas, simulacros ilimitados y modo sin conexión.</p>
-        </details>
-        <details>
-          <summary>¿Mis datos o puntajes se guardan en internet?</summary>
-          <p>No. Si creas un perfil local, todo tu progreso se guarda exclusivamente en tu navegador (<code>localStorage</code>) y puedes respaldarlo como archivo <code>.json</code> desde tu cuenta.</p>
+          <summary>${ht?'Èske l vrèman 100% gratis oswa gen limit kesyon?':'¿Realmente es 100% gratis o tiene límite de preguntas?'}</summary>
+          <p>${ht?'Li <strong>100% gratis, san abònman ni pèman kache</strong>. Ou gen aksè konplè a plis pase 1.000 kesyon, similasyon san limit ak mòd san koneksyon.':'Es <strong>100% gratis, sin suscripciones ni pagos ocultos</strong>. Tienes acceso completo a las 1.000 preguntas, simulacros ilimitados y modo sin conexión.'}</p>
         </details>
       </section>
       <footer class="site-footer">
-        <div>Material de estudio no oficial redactado a partir del <em>Libro para la Conducción en Chile</em> (CONASET); no corresponde a las preguntas reservadas oficiales.</div>
+        <div>${ht?'Materyèl etid ki pa ofisyèl ki redije apati <em>Liv pou Kondwi nan Chili</em> (CONASET).':'Material de estudio no oficial redactado a partir del <em>Libro para la Conducción en Chile</em> (CONASET); no corresponde a las preguntas reservadas oficiales.'}</div>
         <div class="footer-links">
-          <a href="./clase-c.html">Simulador Clase C (Motos)</a>
-          <a href="./consejos-aprobar-clase-b.html">Consejos para aprobar la Clase B</a>
-          <a href="./requisitos-licencia-clase-b.html">Requisitos licencia Clase B</a>
-          <a href="./privacidad.html">Política de privacidad y cookies</a>
-          <a href="https://mejoresconductores.conaset.cl/" target="_blank" rel="noopener noreferrer">Libro oficial CONASET</a>
+          <a href="./">${ht?'Akèy':'Inicio'}</a>
+          <a href="./clase-c.html">${ht?'Similatè Klas C (Moto)':'Simulador Clase C (Motos)'}</a>
+          <a href="./consejos-aprobar-clase-b.html">${ht?'Konsèy Klas B':'Consejos para aprobar la Clase B'}</a>
+          <a href="./requisitos-licencia-clase-b.html">${ht?'Kondisyon Klas B':'Requisitos licencia Clase B'}</a>
+          <a href="./privacidad.html">${ht?'Konfidansyalite':'Política de privacidad y cookies'}</a>
+          <a href="https://mejoresconductores.conaset.cl/" target="_blank" rel="noopener noreferrer">${ht?'Liv ofisyèl CONASET':'Libro oficial CONASET'}</a>
         </div>
       </footer>`;
     initAds();
@@ -1973,6 +2001,7 @@ function draw(scroll=true){
   }
 
   if(S.done){
+    const ht=isHt();
     const r=score(),exam=S.mode==='exam',pass=r.pts>=r.need;
     const u=getUser();
     const bad=S.qs.map((q,i)=>({q,i})).filter(x=>!r.ok[x.i]);
@@ -1982,53 +2011,54 @@ function draw(scroll=true){
       const okCnt=idx.filter(i=>r.ok[i]).length;
       return{t,okCnt,tot:idx.length};
     }).sort((a,b)=>(a.okCnt/a.tot)-(b.okCnt/b.tot));
-    const title=exam?(pass?'Aprobado':'No aprobado'):(S.mode==='weak'?'Entrenamiento de puntos débiles':(S.mode==='missed'?'Repaso completado':'Resumen de práctica'));
+    const title=exam?(pass?(ht?'Reyisi':'Aprobado'):(ht?'Pa reyisi':'No aprobado')):(ht?'Rezime pratik':'Resumen de práctica');
     const dblMissed=exam?bad.filter(x=>x.q.p>1).length:0;
 
     app.innerHTML=`
       <div class="hdr">
-        <h1>Resultado</h1>
-        <button class="icon-btn" onclick="toggleTheme()">${themeLabel()}</button>
+        <h1>${ht?'Rezilta':'Resultado'}</h1>
+        <div class="hdr-actions">
+          ${langBtnHtml()}
+          <button class="icon-btn" onclick="toggleTheme()">${themeLabel()}</button>
+        </div>
       </div>
       <div class="card">
         <div class="res ${exam?(pass?'pass':'fail'):''}">${title}</div>
-        <p style="margin:6px 0 0"><b>${r.pts}</b> de ${r.tot} puntos${exam?` · mínimo para aprobar: ${r.need}`:''}</p>
-        ${exam&&dblMissed?`<p class="fail sm" style="margin:4px 0 0">Fallaste ${dblMissed} de las 3 preguntas de doble puntaje.</p>`:''}
-        ${S.tema?`<p class="mu sm" style="margin:4px 0 0">Tema: ${S.tema}</p>`:''}
-        ${u?`<p class="mu sm" style="margin:6px 0 0">Progreso guardado en tu perfil (${esc(u.name)}).</p>`
-          :`<p class="mu sm" style="margin:6px 0 0">Modo invitado: resultado no guardado. <button class="link sm" onclick="openAuth()">Registrarme</button></p>`}
+        <p style="margin:6px 0 0"><b>${r.pts}</b> ${ht?'sou':'de'} ${r.tot} ${ht?'pwen':'puntos'}${exam?` · ${ht?'minimòm pou pase':'mínimo para aprobar'}: ${r.need}`:''}</p>
+        ${exam&&dblMissed?`<p class="fail sm" style="margin:4px 0 0">${ht?`Ou rate ${dblMissed} sou 3 kesyon ki vo doub yo.`:`Fallaste ${dblMissed} de las 3 preguntas de doble puntaje.`}</p>`:''}
+        ${S.tema?`<p class="mu sm" style="margin:4px 0 0">${ht?'Tèm':'Tema'}: ${tTopic(S.tema)}</p>`:''}
       </div>
       ${byTopic.length>1?`
-        <h2>Rendimiento por tema</h2>
+        <h2>${ht?'Rezilta pa tèm':'Rendimiento por tema'}</h2>
         <div class="card">
-          ${byTopic.map(x=>`<div class="topic-row"><span>${x.t}</span><b class="${x.okCnt===x.tot?'pass':(x.okCnt<x.tot/2?'fail':'')}">${x.okCnt} / ${x.tot}</b></div>`).join('')}
+          ${byTopic.map(x=>`<div class="topic-row"><span>${tTopic(x.t)}</span><b class="${x.okCnt===x.tot?'pass':(x.okCnt<x.tot/2?'fail':'')}">${x.okCnt} / ${x.tot}</b></div>`).join('')}
         </div>`:''}
       ${bad.length?`
-        <h2>Para repasar (${bad.length})</h2>
+        <h2>${ht?'Pou revize':'Para repasar'} (${bad.length})</h2>
         ${bad.map(({q,i})=>{
-          const c=q.o.find(o=>o.k===q.a).x;
-          const m=S.ans[i]!==undefined?q.o[S.ans[i]].x:'Sin responder';
+          const c=qOpt(q,q.a);
+          const m=S.ans[i]!==undefined?qOpt(q,q.o[S.ans[i]].k):(ht?'San repons':'Sin responder');
           const revSvg=q.s?(SVG_EXP[q.s]||SVG[q.s]):'';
           return`<div class="card">
-            <span class="tag">${q.t}</span>${q.p>1?'<span class="tag dbl">Vale doble</span>':''}
+            <span class="tag">${tTopic(q.t)}</span>${q.p>1?`<span class="tag dbl">${ht?'Vo doub':'Vale doble'}</span>`:''}
             ${revSvg?`<div class="svg-box" aria-hidden="true">${revSvg}</div>`:''}
-            <div style="font-weight:600;margin-top:4px">${q.q}</div>
-            <p style="margin:8px 0 2px" class="fail">Tu respuesta: ${m}</p>
-            <p style="margin:2px 0" class="pass">Correcta: ${c}</p>
-            <p class="mu sm" style="margin:6px 0 0">${q.e}</p>
+            <div style="font-weight:600;margin-top:4px">${qText(q)}</div>
+            <p style="margin:8px 0 2px" class="fail">${ht?'Repons ou':'Tu respuesta'}: ${m}</p>
+            <p style="margin:2px 0" class="pass">${ht?'Bon repons':'Correcta'}: ${c}</p>
+            <p class="mu sm" style="margin:6px 0 0">${qExp(q)}</p>
           </div>`;
-        }).join('')}`:'<div class="card"><p class="pass" style="margin:0;font-weight:600">¡Sin errores! Excelente manejo de este bloque.</p></div>'}
-      <button class="big" onclick="start('${S.mode}',${S.tema?`'${S.tema}'`:'null'})">Intentar de nuevo</button>
-      ${u&&S.mode!=='weak'?`<button class="sec" onclick="start('weak')">Entrenar mis puntos débiles</button>`:''}
-      <button class="sec" onclick="home()">Volver al inicio</button>
+        }).join('')}`:`<div class="card"><p class="pass" style="margin:0;font-weight:600">${ht?'Pa gen erè! Ekselan travay sou blòk sa a.':'¡Sin errores! Excelente manejo de este bloque.'}</p></div>`}
+      <button class="big" onclick="start('${S.mode}',${S.tema?`'${S.tema}'`:'null'})">${ht?'Eseye ankò':'Intentar de nuevo'}</button>
+      <button class="sec" onclick="home()">${ht?'Retounen nan akèy Klas B':'Volver al inicio'}</button>
       ${adSlotHtml('result')}
       <footer class="site-footer">
-        <div class="footer-links"><a href="./privacidad.html">Política de privacidad y cookies</a></div>
+        <div class="footer-links"><a href="./privacidad.html">${ht?'Politik konfidansyalite':'Política de privacidad y cookies'}</a></div>
       </footer>`;
     initAds();
     return;
   }
 
+  const ht=isHt();
   const q=S.qs[S.i],a=S.ans[S.i],ex=S.mode==='exam',rev=!ex&&a!==undefined,n=S.qs.length;
   const answeredCnt=S.ans.filter(x=>x!==undefined).length;
   const flgCnt=Object.keys(S.flags).length;
@@ -2036,34 +2066,34 @@ function draw(scroll=true){
   const showDbl=q.p>1 && !(ex && S.realistic);
   const svgHtml=q.s?(rev && SVG_EXP[q.s]?SVG_EXP[q.s]:SVG[q.s]):'';
   const isLabeledSvg=Boolean(rev && q.s && SVG_EXP[q.s]);
-  const nextLabel=S.i===n-1?'Terminar':(ex && a===undefined?'Omitir →':'Siguiente');
+  const nextLabel=S.i===n-1?(ht?'Fini':'Terminar'):(ex && a===undefined?(ht?'Sote →':'Omitir →'):(ht?'Pwochen':'Siguiente'));
 
   app.innerHTML=`
     <div class="top">
-      <div style="display:flex;align-items:center;gap:12px">
-        <button class="link" onclick="requestExit()">Salir</button>
-        ${!ex && answeredCnt>0?`<button class="link" onclick="finishPracticeEarly()">Ver resumen (${answeredCnt})</button>`:''}
+      <div style="display:flex;align-items:center;gap:10px">
+        <button class="link" onclick="requestExit()">${ht?'Soti':'Salir'}</button>
+        ${!ex && answeredCnt>0?`<button class="link" onclick="finishPracticeEarly()">${ht?'Wè rezime':'Ver resumen'} (${answeredCnt})</button>`:''}
       </div>
       <span>${S.i+1} / ${n}</span>
-      <span>${ex?`<span class="clk-pill ${S.left<=300?'warn':''}">⏱ <b id="clk">${fmt(S.left)}</b></span>`:(getUser()?'<span class="xs">Guardado auto ✓</span>':'')}</span>
+      <span style="display:flex;align-items:center;gap:6px">${langBtnHtml()}${ex?`<span class="clk-pill ${S.left<=300?'warn':''}">⏱ <b id="clk">${fmt(S.left)}</b></span>`:''}</span>
     </div>
     <div class="bar"><i style="width:${pct}%"></i></div>
 
     ${S.confirmExit?`
       <div class="fb warn">
-        <b>¿Salir del simulacro en curso?</b>
-        <p class="sm" style="margin:4px 0 8px">Llevas ${answeredCnt} de ${n} preguntas respondidas. Si sales ahora, este intento no se guardará.</p>
+        <b>${ht?'Soti nan similasyon an?':'¿Salir del simulacro en curso?'}</b>
+        <p class="sm" style="margin:4px 0 8px">${ht?`Ou reponn ${answeredCnt} sou ${n} kesyon. Si w soti kounye a, esè sa a p ap sove.`:`Llevas ${answeredCnt} de ${n} preguntas respondidas. Si sales ahora, este intento no se guardará.`}</p>
         <div class="nav-row" style="margin:0">
-          <button class="prev-btn" onclick="S.confirmExit=false;draw(false)">Seguir en el simulacro</button>
-          <button class="nx" onclick="home()">Salir igual</button>
+          <button class="prev-btn" onclick="S.confirmExit=false;draw(false)">${ht?'Kontinye':'Seguir en el simulacro'}</button>
+          <button class="nx" onclick="home()">${ht?'Soti kanmenm':'Salir igual'}</button>
         </div>
       </div>`:''}
 
     ${ex?`
       <div class="qmap-wrap">
         <div class="qmap-head">
-          <span><b>Mapa 1–${n}</b> · ${answeredCnt} resp.${flgCnt?` · ${flgCnt} 🚩`:''}</span>
-          <button class="link xs" onclick="UI.showMap=!UI.showMap;draw(false)">${UI.showMap?'Ocultar':'Mostrar'}</button>
+          <span><b>${ht?`Kat 1–${n}`:`Mapa 1–${n}`}</b> · ${answeredCnt} ${ht?'rep.':'resp.'}${flgCnt?` · ${flgCnt} 🚩`:''}</span>
+          <button class="link xs" onclick="UI.showMap=!UI.showMap;draw(false)">${UI.showMap?(ht?'Kache':'Ocultar'):(ht?'Montre':'Mostrar')}</button>
         </div>
         ${UI.showMap?`
           <div class="qmap-grid">
@@ -2073,42 +2103,42 @@ function draw(scroll=true){
             }).join('')}
           </div>
           <div class="qmap-leg">
-            <span><i class="dot" style="background:var(--ac)"></i>Actual</span>
-            <span><i class="dot" style="background:var(--ac-soft);border:1px solid var(--ac)"></i>Respondida</span>
-            <span><i class="dot" style="background:var(--bg);border:1px solid var(--bd)"></i>Sin responder</span>
-            <span><i class="dot" style="background:var(--warn)"></i>Dudosa</span>
+            <span><i class="dot" style="background:var(--ac)"></i>${ht?'Kounye a':'Actual'}</span>
+            <span><i class="dot" style="background:var(--ac-soft);border:1px solid var(--ac)"></i>${ht?'Reponn':'Respondida'}</span>
+            <span><i class="dot" style="background:var(--bg);border:1px solid var(--bd)"></i>${ht?'San repons':'Sin responder'}</span>
+            <span><i class="dot" style="background:var(--warn)"></i>${ht?'Gen dout':'Dudosa'}</span>
           </div>`:''}
       </div>`:''}
 
     <div>
-      <span class="tag">${q.t}</span>${showDbl?'<span class="tag dbl">Vale doble</span>':''}${ex&&S.flags[S.i]?'<span class="tag flg-tag">🚩 Dudosa</span>':''}
+      <span class="tag">${tTopic(q.t)}</span>${showDbl?`<span class="tag dbl">${ht?'Vo doub':'Vale doble'}</span>`:''}${ex&&S.flags[S.i]?`<span class="tag flg-tag">🚩 ${ht?'Gen dout':'Dudosa'}</span>`:''}
     </div>
-    ${svgHtml?`<div class="svg-box" aria-hidden="true">${svgHtml}${isLabeledSvg?'<span class="svg-cap">Diagrama con referencia</span>':''}</div>`:''}
-    <div class="q">${q.q}</div>
+    ${svgHtml?`<div class="svg-box" aria-hidden="true">${svgHtml}${isLabeledSvg?`<span class="svg-cap">${ht?'Dyagram ak referans':'Diagrama con referencia'}</span>`:''}</div>`:''}
+    <div class="q">${qText(q)}</div>
     ${q.o.map((o,k)=>{
       const cls=rev?(o.k===q.a?'ok':(k===a?'bad':'')):(k===a?'sel':'');
-      return`<button class="opt ${cls}" ${rev?'disabled':''} onclick="pick(${k})"><span class="k">${k+1}</span><span>${o.x}</span></button>`;
+      return`<button class="opt ${cls}" ${rev?'disabled':''} onclick="pick(${k})"><span class="k">${k+1}</span><span>${qOpt(q,o.k)}</span></button>`;
     }).join('')}
-    ${rev?`<div class="fb ${q.o[a].k===q.a?'ok':'bad'}"><b>${q.o[a].k===q.a?'¡Correcto!':'Incorrecto'}</b><p style="margin:4px 0 0">${q.e}</p></div>`:''}
+    ${rev?`<div class="fb ${q.o[a].k===q.a?'ok':'bad'}"><b>${q.o[a].k===q.a?(ht?'Kòrèk!':'¡Correcto!'):(ht?'Pa kòrèk':'Incorrecto')}</b><p style="margin:4px 0 0">${qExp(q)}</p></div>`:''}
     <div class="nav-row">
-      ${ex&&S.i>0?`<button class="prev-btn" onclick="prev()">Anterior</button>`:''}
-      ${ex?`<button type="button" class="flag-btn ${S.flags[S.i]?'on':''}" onclick="toggleFlag()" title="Marcar para revisar (tecla F)">${S.flags[S.i]?'🚩 Marcada':'🏳️ Dudosa'}</button>`:''}
+      ${ex&&S.i>0?`<button class="prev-btn" onclick="prev()">${ht?'Anvan':'Anterior'}</button>`:''}
+      ${ex?`<button type="button" class="flag-btn ${S.flags[S.i]?'on':''}" onclick="toggleFlag()" title="Marcar para revisar (tecla F)">${S.flags[S.i]?(ht?'🚩 Make':'🚩 Marcada'):(ht?'🏳️ Gen dout':'🏳️ Dudosa')}</button>`:''}
       <button class="nx" ${(!ex && a===undefined)?'disabled':''} onclick="next()">${nextLabel}</button>
     </div>
     ${S.confirmEnd?`
       <div class="fb bad">
-        <b>Revisa antes de entregar el simulacro</b>
+        <b>${ht?'Tcheke anvan ou remèt similasyon an':'Revisa antes de entregar el simulacro'}</b>
         <p class="sm" style="margin:4px 0 8px">
-          ${n-answeredCnt>0?(n-answeredCnt===1?'Te queda <b>1</b> pregunta sin responder (cuenta como error). ':`Te quedan <b>${n-answeredCnt}</b> preguntas sin responder (cuentan como error). `):''}
-          ${flgCnt>0?(flgCnt===1?'Tienes <b>1</b> marcada como dudosa.':`Tienes <b>${flgCnt}</b> marcadas como dudosas.`):''}
+          ${n-answeredCnt>0?(ht?`Ou rete <b>${n-answeredCnt}</b> kesyon san repons (yo konte kòm erè). `:(n-answeredCnt===1?'Te queda <b>1</b> pregunta sin responder (cuenta como error). ':`Te quedan <b>${n-answeredCnt}</b> preguntas sin responder (cuentan como error). `)):''}
+          ${flgCnt>0?(ht?`Ou gen <b>${flgCnt}</b> make kòm gen dout.`:(flgCnt===1?'Tienes <b>1</b> marcada como dudosa.':`Tienes <b>${flgCnt}</b> marcadas como dudosas.`)):''}
         </p>
         <div class="nav-row" style="margin:0;flex-wrap:wrap">
-          ${n-answeredCnt>0?`<button class="prev-btn" onclick="jumpUnanswered()">Ir a sin responder</button>`:''}
-          ${flgCnt>0?`<button class="prev-btn" onclick="jumpFlagged()">Ir a dudosas</button>`:''}
-          <button class="nx" onclick="finish()">Terminar igual</button>
+          ${n-answeredCnt>0?`<button class="prev-btn" onclick="jumpUnanswered()">${ht?'Ale nan sa yo ki san repons':'Ir a sin responder'}</button>`:''}
+          ${flgCnt>0?`<button class="prev-btn" onclick="jumpFlagged()">${ht?'Ale nan sa yo ki gen dout':'Ir a dudosas'}</button>`:''}
+          <button class="nx" onclick="finish()">${ht?'Fini kanmenm':'Terminar igual'}</button>
         </div>
       </div>`:''}
-    <p class="mu xs kb-hint">Atajos: teclas 1, 2, 3 para elegir · Enter/→ para avanzar${ex?' · ← anterior · F marcar dudosa':''}</p>`;
+    <p class="mu xs kb-hint">${ht?'Rakousi: 1, 2, 3 pou chwazi · Enter/→ pou avanse':'Atajos: teclas 1, 2, 3 para elegir · Enter/→ para avanzar'}${ex?(ht?' · ← anvan · F make gen dout':' · ← anterior · F marcar dudosa'):''}</p>`;
 }
 
 document.addEventListener('keydown',ev=>{
@@ -2126,7 +2156,12 @@ document.addEventListener('keydown',ev=>{
   }
 });
 
-draw();
+if(lsGet(LANG_KEY,'es')==='ht'){
+  document.documentElement.lang='ht';
+  ensureHt(()=>draw());
+}else{
+  draw();
+}
 </script>
 </body>
 </html>

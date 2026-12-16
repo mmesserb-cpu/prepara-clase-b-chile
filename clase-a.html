@@ -72,7 +72,7 @@
 <div id="app">
   <main>
     <h1>Simulador Licencias Profesionales Clase A (A1–A5) · Chile</h1>
-    <div class="free-banner"><span class="free-pill">100% GRATIS</span><span>Sin suscripciones ni pagos ocultos · Acceso total</span></div>
+    <div class="free-banner"><span class="free-pill">100% GRATIS</span><span>${ht?'San abònman ni pèman kache · Aksè total':'Sin suscripciones ni pagos ocultos · Acceso total'}</span></div>
     <p>Practica gratis para aprobar el examen teórico profesional de licencias A1, A2, A3, A4 y A5 en Chile basado en el <em>Libro para la Conducción Profesional</em> de CONASET y la Ley de Tránsito.</p>
     <footer class="site-footer">
       <div>Material de estudio no oficial redactado a partir del <em>Libro para la Conducción Profesional</em> (CONASET) y normativa vigente.</div>
@@ -570,7 +570,7 @@ function toggleTheme(){
 function themeLabel(){
   const t=lsGet(THEME_KEY,'auto');
   const dark=t==='dark'||(t==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches);
-  return dark?'☀️ Claro':'🌙 Oscuro';
+  const ht=lsGet(LANG_KEY,'es')==='ht';return dark?(ht?'☀️ Klè':'☀️ Claro'):(ht?'🌙 Fènwa':'🌙 Oscuro');
 }
 applyTheme(lsGet(THEME_KEY,'auto'));
 
@@ -670,8 +670,36 @@ function requestExit(){
   if(confirm('¿Salir de esta sesión y volver al inicio?')) home();
 }
 
+
+const LANG_KEY='sll_lang';
+function isHt(){return lsGet(LANG_KEY,'es')==='ht'&&!!window.CA_HT;}
+function tTopic(t){return(isHt()&&window.CA_HT_TOPICS&&window.CA_HT_TOPICS[t])||t;}
+function qText(q){return(isHt()&&window.CA_HT[q.id])?window.CA_HT[q.id][0]:q.q;}
+function qOpt(q,k){return(isHt()&&window.CA_HT[q.id])?window.CA_HT[q.id][1][k]:D[q.id][2][k];}
+function qExp(q){return(isHt()&&window.CA_HT[q.id])?window.CA_HT[q.id][2]:q.e;}
+function ensureHt(cb){
+  if(window.CA_HT){cb();return;}
+  const s=document.createElement('script');
+  s.src='./clase-a-ht.js';
+  s.onload=cb;
+  s.onerror=()=>alert('Pa kapab chaje lang Kreyòl la.');
+  document.head.appendChild(s);
+}
+function toggleLang(){
+  const next=lsGet(LANG_KEY,'es')==='ht'?'es':'ht';
+  lsSet(LANG_KEY,next);
+  document.documentElement.lang=next==='ht'?'ht':'es-CL';
+  if(next==='ht'&&!window.CA_HT){ensureHt(()=>draw(false));}
+  else draw(false);
+}
+function langBtnHtml(){
+  const ht=lsGet(LANG_KEY,'es')==='ht';
+  return `<button class="icon-btn" onclick="toggleLang()" aria-label="Cambiar idioma">${ht?'🇨🇱 Español':'🇭🇹 Kreyòl'}</button>`;
+}
+
 function draw(scroll=true){
   if(scroll) window.scrollTo(0,0);
+  const ht=isHt();
   if(!S){
     const st=getStats();
     const prefs=getPrefs();
@@ -680,48 +708,48 @@ function draw(scroll=true){
         <div class="brand">
           <img class="brand-logo" src="./logo.png" alt="Logo Saca la Licencia">
           <div>
-            <span class="lic-badge">🚛 Licencias profesionales</span>
-            <h1>Licencias Clase A · A1 a A5</h1>
-            <p class="mu sm" style="margin:2px 0 0"><strong>100% gratis · Sin suscripciones.</strong> ${D.length} preguntas basadas en CONASET.</p>
+            <span class="lic-badge">${ht?'🚛 Lisans pwofesyonèl':'🚛 Licencias profesionales'}</span>
+            <h1>${ht?'Lisans Klas A · A1 a A5':'Licencias Clase A · A1 a A5'}</h1>
+            <p class="mu sm" style="margin:2px 0 0"><strong>${ht?'100% gratis · San abònman.':'100% gratis · Sin suscripciones.'}</strong> ${D.length} ${ht?'kesyon ki baze sou CONASET.':'preguntas basadas en CONASET.'}</p>
           </div>
         </div>
-        <button class="icon-btn" onclick="toggleTheme()" aria-label="Cambiar tema">${themeLabel()}</button>
+        <div class="hdr-actions">${langBtnHtml()}<button class="icon-btn" onclick="toggleTheme()" aria-label="Cambiar tema">${themeLabel()}</button></div>
       </div>
       <div class="free-banner"><span class="free-pill">100% GRATIS</span><span>Sin suscripciones ni pagos ocultos · Acceso total</span></div>
       <nav class="lic-nav" aria-label="Cambiar tipo de licencia">
-        <a class="lic-tab" href="./">🏠 Inicio</a>
-        <a class="lic-tab" href="./clase-b.html">🚗 Clase B (Auto)</a>
-        <a class="lic-tab" href="./clase-c.html">🏍️ Clase C (Moto)</a>
-        <span class="lic-tab on">🚛 Profesionales A</span>
-        <a class="lic-tab" href="./clase-d.html">🚜 Clase D (Maquinaria)</a>
+        <a class="lic-tab" href="./">${ht?'🏠 Akèy':'🏠 Inicio'}</a>
+        <a class="lic-tab" href="./clase-b.html">${ht?'🚗 Klas B (Machin)':'🚗 Clase B (Auto)'}</a>
+        <a class="lic-tab" href="./clase-c.html">${ht?'🏍️ Klas C (Moto)':'🏍️ Clase C (Moto)'}</a>
+        <span class="lic-tab on">${ht?'🚛 Pwofesyonèl A':'🚛 Profesionales A'}</span>
+        <a class="lic-tab" href="./clase-d.html">${ht?'🚜 Klas D (Machin lou)':'🚜 Clase D (Maquinaria)'}</a>
       </nav>
 
       <div class="card card-exam">
-        <b>Simulacro oficial CONASET · Clase A</b>
-        <p class="mu sm" style="margin:4px 0 8px">20 preguntas (1 punto cada una) y 35 minutos. Apruebas con al menos <strong>17 de 20 puntos</strong> (máximo 3 errores).</p>
+        <b>${ht?'Similasyon ofisyèl CONASET · Klas A':'Simulacro oficial CONASET · Clase A'}</b>
+        <p class="mu sm" style="margin:4px 0 8px">${ht?'20 kesyon (1 pwen chak) nan 35 minit. Ou pase ak omwen <strong>17 sou 20 pwen</strong> (maks. 3 erè).':'20 preguntas (1 punto cada una) y 35 minutos. Apruebas con al menos <strong>17 de 20 puntos</strong> (máximo 3 errores).'}</p>
         <div class="exam-grid">
-          <button class="big" style="margin:0" onclick="start('exam-pass')">🚌 Simulacro Pasajeros (A1, A2, A3) · 20 preg.</button>
-          <button class="big" style="margin:0" onclick="start('exam-cargo')">🚛 Simulacro Carga (A4, A5) · 20 preg.</button>
-          <button class="sec" style="margin:0" onclick="start('exam-mix')">Simulacro Mixto general (A1–A5) · 20 preg.</button>
+          <button class="big" style="margin:0" onclick="start('exam-pass')">${ht?'🚌 Similasyon Pasaje (A1, A2, A3) · 20 kes.':'🚌 Simulacro Pasajeros (A1, A2, A3) · 20 preg.'}</button>
+          <button class="big" style="margin:0" onclick="start('exam-cargo')">${ht?'🚛 Similasyon Machandiz (A4, A5) · 20 kes.':'🚛 Simulacro Carga (A4, A5) · 20 preg.'}</button>
+          <button class="sec" style="margin:0" onclick="start('exam-mix')">${ht?'Similasyon Melanje jeneral (A1–A5) · 20 kes.':'Simulacro Mixto general (A1–A5) · 20 preg.'}</button>
         </div>
       </div>
 
-      <h2>Practica por tema (Clase A)</h2>
+      <h2>${ht?'Pratike pa tèm (Klas A)':'Practica por tema (Clase A)'}</h2>
       <div class="ctrl-bar">
         <div style="display:flex;align-items:center;gap:6px">
-          <span class="xs mu">Bloque:</span>
+          <span class="xs mu">${ht?'Blòk:':'Bloque:'}</span>
           <div class="seg">
-            ${[10,20,0].map(sz=>`<button type="button" class="${prefs.practiceSize===sz?'on':''}" onclick="setPref('practiceSize',${sz})">${sz===0?'Todas':sz}</button>`).join('')}
+            ${[10,20,0].map(sz=>`<button type="button" class="${prefs.practiceSize===sz?'on':''}" onclick="setPref('practiceSize',${sz})">${sz===0?(ht?'Tout':'Todas'):sz}</button>`).join('')}
           </div>
         </div>
       </div>
       <div class="chips">
         ${T.map(t=>{
           const c=D.filter(d=>d[0]===t).length;
-          return `<button class="chip" onclick="start('practice','${t}')">${t} <span class="cnt">(${c})</span></button>`;
+          return `<button class="chip" onclick="start('practice','${t}')">${tTopic(t)} <span class="cnt">(${c})</span></button>`;
         }).join('')}
       </div>
-      <button class="sec" onclick="start('practice')">Práctica mezclada (${prefs.practiceSize===0?D.length:prefs.practiceSize} preguntas)</button>
+      <button class="sec" onclick="start('practice')">${ht?`Pratik melanje (${prefs.practiceSize===0?D.length:prefs.practiceSize} kesyon)`:`Práctica mezclada (${prefs.practiceSize===0?D.length:prefs.practiceSize} preguntas)`}</button>
       ${adSlotHtml('home')}
       <section class="card guide-card" aria-label="Guía de licencias profesionales Clase A en Chile">
         <h2 style="margin:0 0 6px">Guía rápida: Licencias Profesionales en Chile (A1–A5)</h2>
@@ -760,34 +788,34 @@ function draw(scroll=true){
     });
     app.innerHTML=`
       <div class="hdr">
-        <h1>Resultado · Clase A</h1>
-        <button class="icon-btn" onclick="toggleTheme()">${themeLabel()}</button>
+        <h1>${ht?'Rezilta':'Resultado'} · Clase A</h1>
+        <div class="hdr-actions">${langBtnHtml()}<button class="icon-btn" onclick="toggleTheme()">${themeLabel()}</button></div>
       </div>
       <div class="card">
-        <div class="res ${exam?(pass?'pass':'fail'):''}">${exam?(pass?'Aprobado':'No aprobado'):'Resumen de práctica'}</div>
-        <p style="margin:6px 0 0"><b>${r.pts}</b> de ${r.tot} puntos${exam?` · mínimo para aprobar: ${r.need}`:''}</p>
+        <div class="res ${exam?(pass?'pass':'fail'):''}">${exam?(pass?(ht?'Reyisi':'Aprobado'):(ht?'Pa reyisi':'No aprobado')):(ht?'Rezime pratik':'Resumen de práctica')}</div>
+        <p style="margin:6px 0 0"><b>${r.pts}</b> ${ht?'sou':'de'} ${r.tot} ${ht?'pwen':'puntos'}${exam?` · ${ht?'minimòm pou pase':'mínimo para aprobar'}: ${r.need}`:''}</p>
       </div>
       ${byTopic.length>1?`
-        <h2>Rendimiento por tema</h2>
+        <h2>${ht?'Rezilta pa tèm':'Rendimiento por tema'}</h2>
         <div class="card">
-          ${byTopic.map(x=>`<div class="topic-row"><span>${x.t}</span><b class="${x.okCnt===x.tot?'pass':(x.okCnt<x.tot/2?'fail':'')}">${x.okCnt} / ${x.tot}</b></div>`).join('')}
+          ${byTopic.map(x=>`<div class="topic-row"><span>${tTopic(x.t)}</span><b class="${x.okCnt===x.tot?'pass':(x.okCnt<x.tot/2?'fail':'')}">${x.okCnt} / ${x.tot}</b></div>`).join('')}
         </div>`:''}
       ${bad.length?`
-        <h2>Para repasar (${bad.length})</h2>
+        <h2>${ht?'Pou revize':'Para repasar'} (${bad.length})</h2>
         ${bad.map(({q,i})=>{
-          const c=q.o.find(o=>o.k===q.a).x;
-          const m=S.ans[i]!==undefined?q.o[S.ans[i]].x:'Sin responder';
+          const c=qOpt(q,q.a);
+          const m=S.ans[i]!==undefined?qOpt(q,q.o[S.ans[i]].k):(ht?'San repons':'Sin responder');
           return`<div class="card">
-            <span class="tag">${q.t}</span>
+            <span class="tag">${tTopic(q.t)}</span>
             ${q.s&&SVG[q.s]?`<div class="svg-box" aria-hidden="true">${SVG[q.s]}</div>`:""}
-            <div style="font-weight:600;margin-top:4px">${q.q}</div>
-            <p style="margin:8px 0 2px" class="fail">Tu respuesta: ${m}</p>
-            <p style="margin:2px 0" class="pass">Correcta: ${c}</p>
-            <p class="mu sm" style="margin:6px 0 0">${q.e}</p>
+            <div style="font-weight:600;margin-top:4px">${qText(q)}</div>
+            <p style="margin:8px 0 2px" class="fail">${ht?'Repons ou':'Tu respuesta'}: ${m}</p>
+            <p style="margin:2px 0" class="pass">${ht?'Bon repons':'Correcta'}: ${c}</p>
+            <p class="mu sm" style="margin:6px 0 0">${qExp(q)}</p>
           </div>`;
-        }).join('')}`:'<div class="card"><p class="pass" style="margin:0;font-weight:600">¡Sin errores! Excelente manejo de este bloque.</p></div>'}
-      <button class="big" onclick="start('${S.mode}',${S.tema?`'${S.tema}'`:'null'})">Intentar de nuevo</button>
-      <button class="sec" onclick="home()">Volver al inicio Clase A</button>
+        }).join('')}`:`<div class="card"><p class="pass" style="margin:0;font-weight:600">${ht?'Pa gen erè! Ekselan travay sou blòk sa a.':'¡Sin errores! Excelente manejo de este bloque.'}</p></div>`}
+      <button class="big" onclick="start('${S.mode}',${S.tema?`'${S.tema}'`:'null'})">${ht?'Eseye ankò':'Intentar de nuevo'}</button>
+      <button class="sec" onclick="home()">${ht?'Retounen nan akèy':'Volver al inicio'} · Clase A</button>
       ${adSlotHtml('result')}
       <footer class="site-footer">
         <div class="footer-links"><a href="./clase-b.html">Ir a Clase B</a><a href="./clase-c.html">Ir a Clase C</a><a href="./clase-d.html">Ir a Clase D</a><a href="./privacidad.html">Política de privacidad</a></div>
@@ -799,11 +827,11 @@ function draw(scroll=true){
   const q=S.qs[S.i],a=S.ans[S.i],ex=S.mode.startsWith('exam-'),rev=!ex&&a!==undefined,n=S.qs.length;
   const answeredCnt=S.ans.filter(x=>x!==undefined).length;
   const pct=Math.round((ex?(answeredCnt/n):((S.i+(a!==undefined?1:0))/n))*100);
-  const nextLabel=S.i===n-1?'Terminar':(ex && a===undefined?'Omitir →':'Siguiente');
+  const nextLabel=S.i===n-1?(ht?'Fini':'Terminar'):(ex && a===undefined?(ht?'Sote →':'Omitir →'):(ht?'Pwochen':'Siguiente'));
 
   app.innerHTML=`
     <div class="top">
-      <button class="link" onclick="requestExit()">Salir</button>
+      <button class="link" onclick="requestExit()">${ht?'Soti':'Salir'}</button>
       <span>${S.i+1} / ${n}</span>
       <span>${ex?`<span class="clk-pill ${S.left<=300?'warn':''}">⏱ <b id="clk">${fmt(S.left)}</b></span>`:'Clase A · Profesional'}</span>
     </div>
@@ -816,24 +844,24 @@ function draw(scroll=true){
         </div>
       </details>`:''}
     <div>
-      <span class="tag">${q.t}</span>${ex&&S.flags[S.i]?'<span class="tag flg-tag">🚩 Dudosa</span>':''}
+      <span class="tag">${tTopic(q.t)}</span>${ex&&S.flags[S.i]?'<span class="tag flg-tag">🚩 Dudosa</span>':''}
     </div>
     ${q.s&&SVG[q.s]?`<div class="svg-box" aria-hidden="true">${SVG[q.s]}</div>`:""}
-    <div class="q">${q.q}</div>
+    <div class="q">${qText(q)}</div>
     ${q.o.map((o,idx)=>{
       let cl='opt';
       if(ex){if(a===idx)cl+=' sel';}
       else if(rev){if(o.k===q.a)cl+=' ok';else if(idx===a)cl+=' bad';}
-      return `<button class="${cl}" ${rev?'disabled':''} onclick="pick(${idx})"><span class="k">${idx+1}</span><span>${o.x}</span></button>`;
+      return `<button class="${cl}" ${rev?'disabled':''} onclick="pick(${idx})"><span class="k">${idx+1}</span><span>${qOpt(q,o.k)}</span></button>`;
     }).join('')}
     ${rev?`
       <div class="fb ${q.o[a].k===q.a?'ok':'bad'}">
-        <b>${q.o[a].k===q.a?'Correcta':'Incorrecta'}</b>
-        <p style="margin:4px 0 0">${q.e}</p>
+        <b>${q.o[a].k===q.a?(ht?'Kòrèk!':'Correcta'):(ht?'Pa kòrèk':'Incorrecta')}</b>
+        <p style="margin:4px 0 0">${qExp(q)}</p>
       </div>`:''}
     <div class="nav-row">
-      ${ex&&S.i>0?`<button type="button" class="prev-btn" onclick="prev()">← Anterior</button>`:''}
-      ${ex?`<button type="button" class="flag-btn ${S.flags[S.i]?'on':''}" onclick="toggleFlag()">${S.flags[S.i]?'🚩 Marcada':'🏳️ Dudosa'}</button>`:''}
+      ${ex&&S.i>0?`<button type="button" class="prev-btn" onclick="prev()">${ht?'← Anvan':'← Anterior'}</button>`:''}
+      ${ex?`<button type="button" class="flag-btn ${S.flags[S.i]?'on':''}" onclick="toggleFlag()">${S.flags[S.i]?(ht?'🚩 Make':'🚩 Marcada'):(ht?'🏳️ Gen dout':'🏳️ Dudosa')}</button>`:''}
       <button class="nx" ${(!ex&&a===undefined)?'disabled':''} onclick="next()">${nextLabel}</button>
     </div>
     ${S.confirmEnd?`
@@ -845,7 +873,7 @@ function draw(scroll=true){
 }
 
 
-draw();
+if(lsGet(LANG_KEY,'es')==='ht'){document.documentElement.lang='ht';ensureHt(()=>draw());}else{draw();}
 </script>
 </body>
 </html>
